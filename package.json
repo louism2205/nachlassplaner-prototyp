@@ -1,0 +1,9 @@
+{
+  "name": "nachlassplaner-prototyp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototyp digitaler Nachlassplaner (HSLU Entrepreneurship HS26)",
+  "scripts": {
+    "start": "npx --yes serve@14.2.4 -l 3000 ."
+  }
+}
