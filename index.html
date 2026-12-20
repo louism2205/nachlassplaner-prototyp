@@ -2,748 +2,469 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vermacht Prototyp</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Klickbarer Prototyp für einen digitalen Nachlassplaner (HSLU Entrepreneurship HS26).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: a calm "vault" — slate ink on cool mist, one teal-slate accent, brass only for seals and status. Marketing page + app shell with side tabs. */
-:root {
-  --bg: #eef1f4;
-  --surface: #ffffff;
-  --surface-2: #f6f8fa;
-  --ink: #16202c;
-  --muted: #566372;
-  --line: #d5dce3;
-  --accent: #2b5c63;
-  --accent-ink: #ffffff;
-  --accent-soft: #dcebec;
-  --brass: #9a6d22;
-  --brass-soft: #f3e8d4;
-  --ok: #2f7a4a;
-  --ok-soft: #dff0e4;
-  --warn: #a0611a;
-  --warn-soft: #f8ead6;
-  --danger: #a23b3b;
-  --danger-soft: #f6e0e0;
-  --shadow: 0 1px 2px rgba(22,32,44,.06), 0 6px 20px rgba(22,32,44,.06);
-  --f-display: "Literata", Georgia, "Times New Roman", serif;
-  --f-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --r: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #11171e; --surface: #18212b; --surface-2: #1d2833; --ink: #e6ebf0; --muted: #9aa8b6; --line: #2c3a48;
-    --accent: #7fb7bd; --accent-ink: #0f1b1d; --accent-soft: #1f3a3e; --brass: #d5a95c; --brass-soft: #3a2f1c;
-    --ok: #7cc995; --ok-soft: #1d3626; --warn: #e2a55c; --warn-soft: #3b2c18; --danger: #e48a8a; --danger-soft: #3e2222;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #11171e; --surface: #18212b; --surface-2: #1d2833; --ink: #e6ebf0; --muted: #9aa8b6; --line: #2c3a48;
-  --accent: #7fb7bd; --accent-ink: #0f1b1d; --accent-soft: #1f3a3e; --brass: #d5a95c; --brass-soft: #3a2f1c;
-  --ok: #7cc995; --ok-soft: #1d3626; --warn: #e2a55c; --warn-soft: #3b2c18; --danger: #e48a8a; --danger-soft: #3e2222;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
-  color-scheme: dark;
-}
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
-[hidden] { display: none !important; }
-img { max-width: 100%; }
-h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.01em; }
-h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
-h3 { font-size: 1.15rem; }
-p { margin: 0; }
-a { color: var(--accent); }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
-.muted { color: var(--muted); }
-.mono { font-family: var(--f-mono); font-size: .85em; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-
-/* Prototype banner + header */
-.proto { background: var(--brass-soft); color: var(--ink); font-size: .85rem; }
-.proto .wrap { padding-block: 8px; display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-.proto b { color: var(--brass); }
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
-header.top .wrap { display: flex; align-items: center; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; }
-.seal { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--brass); display: grid; place-items: center; color: var(--brass); font-size: .95rem; font-family: var(--f-display); }
-nav.main { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
-nav.main a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 500; font-size: .95rem; }
-nav.main a:hover { color: var(--ink); background: var(--surface-2); }
-nav.main a.active { color: var(--accent); background: var(--accent-soft); }
-
-/* Buttons & form */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 8px; border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .15s, border-color .15s; }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { filter: brightness(1.08); }
-.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-.btn-sm { padding: 6px 12px; font-size: .88rem; }
-.btn-danger { background: transparent; border-color: var(--line); color: var(--danger); }
-.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-label { font-weight: 600; font-size: .9rem; display: block; margin-bottom: 6px; }
-input[type=text], input[type=email], select, textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
-textarea { min-height: 90px; resize: vertical; }
-.field { display: grid; gap: 4px; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 0; cursor: pointer; }
-.check input { margin-top: 4px; accent-color: var(--accent); }
-
-/* Marketing */
-section.band { padding-block: clamp(48px, 7vw, 88px); }
-section.band.alt { background: var(--surface); border-block: 1px solid var(--line); }
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-.hero > * { min-width: 0; }
-.hero h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
-.hero .stack { display: grid; gap: 22px; }
-.vault-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 22px; display: grid; gap: 14px; }
-.vault-card .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.vline { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .93rem; align-items: center; }
-.vline > div { min-width: 0; }
-.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
-.p-ok { background: var(--ok-soft); color: var(--ok); }
-.p-warn { background: var(--warn-soft); color: var(--warn); }
-.p-acc { background: var(--accent-soft); color: var(--accent); }
-.p-brass { background: var(--brass-soft); color: var(--brass); }
-.p-danger { background: var(--danger-soft); color: var(--danger); }
-.sec-head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 70ch; }
-.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.cols-3 > * { min-width: 0; }
-.problem { display: grid; gap: 10px; padding-top: 18px; border-top: 2px solid var(--ink); }
-.pillar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: grid; gap: 10px; align-content: start; }
-.pillar .ico { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
-.steps > div { min-width: 0; display: grid; gap: 8px; align-content: start; }
-.steps .n { font-family: var(--f-mono); color: var(--brass); font-size: .85rem; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
-table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .93rem; }
-th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--surface-2); }
-tr:last-child td { border-bottom: 0; }
-tr.us td { background: var(--accent-soft); }
-.yes { color: var(--ok); font-weight: 700; }
-.no { color: var(--muted); }
-.benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; }
-.benefits div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
-.cta { background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: clamp(28px, 5vw, 48px); display: grid; gap: 16px; justify-items: start; }
-.cta .btn { background: var(--accent-ink); color: var(--accent); }
-.cta p { opacity: .9; max-width: 60ch; }
-footer { padding-block: 32px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
-
-/* App shell */
-.app { display: grid; grid-template-columns: 230px 1fr; gap: 28px; padding-block: 28px 64px; }
-.app > * { min-width: 0; }
-.side { display: grid; gap: 4px; align-content: start; position: sticky; top: 90px; }
-.side .who { padding: 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); font-size: .9rem; }
-.side a { display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: var(--ink); padding: 10px 12px; border-radius: 8px; font-weight: 500; }
-.side a:hover { background: var(--surface); }
-.side a.active { background: var(--surface); color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
-.side .count { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
-.pane { display: grid; gap: 20px; }
-.pane-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
-.pane-head > div { display: grid; gap: 6px; }
-.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 4px; }
-.stat b { font-family: var(--f-display); font-size: 1.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.progress { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
-.progress > span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
-.todo { display: grid; gap: 0; }
-.todo div { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; }
-.todo div > span:nth-child(2) { min-width: 0; }
-.dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 11px; }
-.dot.done { background: var(--ok); border-color: var(--ok); color: var(--surface); }
-.list { display: grid; }
-.item { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; padding: 16px 0; border-top: 1px solid var(--line); align-items: center; }
-.item:first-child { border-top: 0; }
-.item > div { min-width: 0; }
-.item .title { font-weight: 600; }
-.item .sub { color: var(--muted); font-size: .88rem; }
-.item .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
-.item select { width: auto; min-width: 150px; padding: 6px 10px; font-size: .9rem; }
-.cat { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.rights { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
-.rights .check { font-size: .9rem; }
-.person { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); align-items: start; }
-.person:first-child { border-top: 0; }
-.person > div { min-width: 0; }
-.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
-.addbox { border: 1px dashed var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 14px; background: var(--surface-2); }
-
-/* Wizard */
-.wiz-steps { display: flex; gap: 6px; flex-wrap: wrap; }
-.wiz-steps span { flex: 1 1 90px; padding-top: 8px; border-top: 3px solid var(--line); font-size: .8rem; color: var(--muted); }
-.wiz-steps span.on { border-color: var(--accent); color: var(--ink); font-weight: 600; }
-.wiz-steps span.done { border-color: var(--ok); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--surface); font: inherit; color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.hint { background: var(--accent-soft); border-radius: var(--r); padding: 14px 16px; font-size: .92rem; }
-
-/* Timeline */
-.timeline { display: grid; gap: 0; }
-.tl { display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
-.tl .mk { display: grid; justify-items: center; grid-template-rows: auto 1fr; }
-.tl .mk i { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; font-style: normal; font-family: var(--f-mono); font-size: .8rem; color: var(--muted); }
-.tl .mk b { width: 2px; background: var(--line); }
-.tl:last-child .mk b { display: none; }
-.tl .tx { padding-bottom: 22px; display: grid; gap: 4px; }
-.tl.done .mk i { background: var(--ok); border-color: var(--ok); color: var(--surface); }
-.tl.cur .mk i { border-color: var(--accent); color: var(--accent); }
-.tl.done .mk b { background: var(--ok); }
-
-/* Relatives view */
-.release { border: 2px solid var(--brass); border-radius: 14px; padding: 22px; background: var(--surface); display: grid; gap: 18px; }
-.msg { font-family: var(--f-display); font-style: italic; font-size: 1.05rem; border-left: 3px solid var(--brass); padding-left: 14px; }
-
-/* Feedback */
-.scale { display: flex; gap: 6px; flex-wrap: wrap; }
-.scale label { margin: 0; }
-.scale input { position: absolute; opacity: 0; pointer-events: none; }
-.scale span { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-weight: 500; background: var(--surface); }
-.scale input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.scale input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-.q { display: grid; gap: 10px; padding: 20px 0; border-top: 1px solid var(--line); }
-.q:first-of-type { border-top: 0; }
-.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 8px; font-size: .92rem; z-index: 50; box-shadow: var(--shadow); }
-
-@media (max-width: 880px) {
-  .hero, .app { grid-template-columns: 1fr; }
-  .cols-3, .steps { grid-template-columns: 1fr 1fr; }
-  .stat-row { grid-template-columns: 1fr 1fr; }
-  .side { position: static; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
-  .side .who { grid-column: 1 / -1; }
-}
-@media (max-width: 560px) {
-  .cols-3, .steps { grid-template-columns: 1fr; }
-  .item { grid-template-columns: 1fr; }
-  .item .ctrl { justify-content: flex-start; }
-  .person { grid-template-columns: 44px 1fr; }
-  .person .ctrl { grid-column: 1 / -1; }
-  nav.main { margin-left: 0; width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-</style>
+<meta name="claude:search" content="Klickbarer Prototyp von Vermacht, einer Plattform für die persönliche und digitale Nachlassorganisation. Öffentliche Webseite mit Funktionen, Ratgeber, Sicherheit und Preisen sowie eine Demo mit Dashboard, Checkliste, Dokumenten, Vertrauenspersonen und Familienbereich. Gestaltung in Petrol und Salbeigrün, alle Daten sind fiktiv.">
+<meta name="description" content="Heute Klarheit schaffen. Morgen Angehörige entlasten. Prototyp der Nachlassplattform Vermacht (HSLU, Modul Entrepreneurship, HS26).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cpath d='M2 6a3 3 0 0 1 3-3h8l4 4h12a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z' fill='%23173F4A'/%3E%3Cpath d='m11 14 6 9 6-9' fill='none' stroke='%23A8BEB0' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 34 30"><path d="M2 6a3 3 0 0 1 3-3h8l4 4h12a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#A8BEB0"/><path d="m11 14 6 9 6-9" fill="none" stroke="#173F4A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="portrait" viewBox="0 0 120 150"><path d="M22 150c0-30 16-46 38-46s38 16 38 46z" fill="#173F4A"/><circle cx="60" cy="66" r="27" fill="#F3F6F6"/><path d="M33 62c0-20 12-30 28-30s27 10 26 28c-6-8-14-12-26-12s-21 5-28 14z" fill="#50656C"/></symbol>
+</svg>
 
-<div class="proto"><div class="wrap">
-  <span><b>Prototyp</b> · Testversion für Nutzertests im Modul Entrepreneurship (HSLU, HS26). Bitte keine echten Passwörter oder Daten eingeben.</span>
-  <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Beispieldaten zurücksetzen</button>
-</div></div>
-
-<header class="top"><div class="wrap">
-  <a class="brand" href="#start"><span class="seal" aria-hidden="true">V</span>Vermacht</a>
-  <nav class="main" aria-label="Hauptnavigation">
-    <a href="#start" data-nav="start">Idee</a>
-    <a href="#app" data-nav="app">Demo: Mein Tresor</a>
-    <a href="#angehoerige" data-nav="angehoerige">Ansicht Angehörige</a>
-    <a href="#feedback" data-nav="feedback">Feedback geben</a>
+<!-- ============================================================
+     ÖFFENTLICHE WEBSEITE (1.1 bis 1.8)
+     Jede Seite ist ein Block mit data-view. Adresse = #name.
+     ============================================================ -->
+<div id="web">
+<a class="sprung" href="#inhalt" data-sprung>Zum Inhalt springen</a>
+<div class="proto"><div class="huelle"><p><b>Prototyp.</b> Vermacht befindet sich in der Entwicklung. Bitte keine echten persönlichen Daten eingeben.</p></div></div>
+<header class="kopf"><div class="huelle">
+  <a class="marke" href="#start" aria-label="Vermacht, zur Startseite"><svg aria-hidden="true"><use href="#logo"/></svg>Vermacht</a>
+  <button class="btn still s menue" type="button" data-act="webmenue" aria-expanded="false" aria-controls="webnav"><i data-i="menu"></i>Menü</button>
+  <nav class="haupt" id="webnav" aria-label="Hauptnavigation">
+    <a href="#start">Startseite</a>
+    <a href="#funktionen">Funktionen</a>
+    <a href="#angehoerige">Für Angehörige</a>
+    <a href="#ratgeber">Ratgeber &amp; Hilfe</a>
+    <a href="#sicherheit">Sicherheit</a>
+    <a href="#preise">Preise</a>
+    <a href="#ueber-uns">Über uns</a>
+    <a class="btn haupt s" href="#anmelden">Anmelden</a>
   </nav>
 </div></header>
 
-<main id="main">
+<main id="inhalt" tabindex="-1">
 
-<!-- ===================== LANDING ===================== -->
-<div data-view="start">
-  <section class="band"><div class="wrap hero">
-    <div class="stack">
-      <span class="eyebrow">Digitaler Nachlassplaner · Datenspeicherung in der Schweiz</span>
-      <h1>Ein digitaler Safe für <em>deinen persönlichen Nachlass.</em></h1>
-      <p class="lead">Zugangsdaten, Online-Konten, Fotos und wichtige Dokumente an einem Ort. Du bestimmst, wer im Ernstfall was sieht und was mit jedem Konto geschieht. So müssen deine Angehörigen nicht suchen.</p>
-      <div class="row">
-        <a class="btn btn-primary" href="#assistent">Nachlass in 5 Schritten anlegen</a>
-        <a class="btn btn-ghost" href="#app">Beispiel-Tresor ansehen</a>
-      </div>
+<!-- ==================== 1.1 STARTSEITE ==================== -->
+<div class="ansicht" data-view="start">
+  <section class="held"><div class="huelle teilen">
+    <div class="stapel" style="gap:24px">
+      <h1>Heute Klarheit schaffen. Morgen Angehörige entlasten.</h1>
+      <p class="gross">Organisieren Sie Ihre wichtigen Dokumente, digitalen Konten und persönlichen Wünsche an einem zentralen Ort. Entscheiden Sie selbst, welche Informationen Ihre Angehörigen wann erhalten sollen.</p>
+      <p><b>Einfach, übersichtlich und selbstbestimmt.</b></p>
+      <div class="reihe"><a class="btn haupt" href="#funktionen">Plattform kennenlernen</a><a class="btn neben" href="#ratgeber">Wegleiter entdecken</a></div>
     </div>
-    <div class="vault-card" aria-label="Vorschau eines Tresors">
-      <div class="head"><div><div class="eyebrow">Tresor von Martin K.</div><h3>Vorsorge zu <span id="heroPct">72</span>% vollständig</h3></div><span class="pill p-ok">aktuell</span></div>
-      <div class="progress"><span id="heroBar" style="width:72%"></span></div>
-      <div class="vline"><div>Google-Konto<div class="muted" style="font-size:.85rem">übergeben an Sandra (Ehefrau)</div></div><span class="pill p-acc">Übergeben</span></div>
-      <div class="vline"><div>Facebook<div class="muted" style="font-size:.85rem">in Gedenkzustand versetzen</div></div><span class="pill p-brass">Gedenken</span></div>
-      <div class="vline"><div>Netflix-Abo<div class="muted" style="font-size:.85rem">kündigen und löschen</div></div><span class="pill p-warn">Löschen</span></div>
-      <div class="vline"><div>Testament (Kopie)<div class="muted" style="font-size:.85rem">sichtbar für Sandra, Lea</div></div><span class="pill p-ok">Hinterlegt</span></div>
+    <div id="ordner"></div>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle teilen">
+    <h2>Alles geregelt. Aber wissen Ihre Angehörigen, wo?</h2>
+    <div class="stapel">
+      <p>Dokumente liegen in Ordnern, Informationen auf verschiedenen Geräten und digitale Konten bei unterschiedlichen Anbietern. Vieles ist für uns selbst selbstverständlich, für unsere Angehörigen jedoch nicht immer auffindbar.</p>
+      <p>Mit einer klaren Übersicht können Sie heute festhalten, was wichtig ist, und Ihren Angehörigen später die Suche erleichtern.</p>
     </div>
   </div></section>
 
-  <section class="band alt"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Das Problem</span><h2>Im Todesfall beginnt für Angehörige oft eine Suche.</h2></div>
-    <div class="cols-3">
-      <div class="problem"><h3>Informationen sind verstreut</h3><p class="muted">Passwörter, Konten, Fotos und digitale Vermögenswerte liegen an verschiedenen Orten. Angehörige wissen oft nicht, welche Konten existieren, welche Abos weiterlaufen und welche Profile online bleiben.</p></div>
-      <div class="problem"><h3>Der Zugriff fehlt</h3><p class="muted">Selbst wenn bekannt ist, dass Inhalte existieren, fehlen Passwörter oder das Gerät für die Zwei-Faktor-Authentifizierung. Erinnerungen und Werte gehen verloren oder sind nur mit grossem Aufwand zugänglich.</p></div>
-      <div class="problem"><h3>Das Thema wird aufgeschoben</h3><p class="muted">Viele möchten ihren Nachlass regeln, empfinden es aber als kompliziert, zeitaufwendig und belastend. Wünsche, Dokumente und Konten werden deshalb gar nicht oder nur lückenhaft festgehalten.</p></div>
+  <section class="band"><div class="huelle">
+    <div class="stapel"><h2>Vorsorgen, wie es zu Ihnen passt.</h2><p>Ob Sie bereits vieles geregelt haben oder noch am Anfang stehen: Vermacht bietet Ihnen zwei Möglichkeiten, Ihre Nachlassorganisation anzugehen.</p></div>
+    <div class="zwei abstand">
+      <div class="karte"><span class="zeichen"><i data-i="book-open"></i></span><h3>Digitale Wegleiter</h3><p>Für alle, die selbstständig vorsorgen und prüfen möchten, ob sie an das Wesentliche gedacht haben. Verständliche Anleitungen und Checklisten zum Nachschlagen und Abhaken.</p><a class="btn neben" href="#ratgeber">Wegleiter entdecken</a></div>
+      <div class="karte"><span class="zeichen"><i data-i="layout-dashboard"></i></span><h3>Persönliche Plattform</h3><p>Für alle, die ihre Informationen dauerhaft an einem Ort organisieren möchten. Mit persönlicher Übersicht, Ablageorten, Vertrauenspersonen und Erinnerungen.</p><a class="btn neben" href="#funktionen">Plattform kennenlernen</a></div>
     </div>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Die Lösung</span><h2>Drei Bausteine, ein Ort</h2><p class="lead">Wie könnten wir Menschen helfen, ihren digitalen Nachlass sicher zu organisieren und Angehörigen im Todesfall den Zugriff auf wichtige Informationen zu erleichtern?</p></div>
-    <div class="cols-3">
-      <div class="pillar">
-        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M12 9V7M12 17v-2M15 12h2M7 12h2"/></svg></div>
-        <h3>Digitaler Tresor</h3>
-        <p class="muted">Zugangsdaten, Konten, Fotos, Dokumente und digitale Vermögenswerte an einem Ort. Pro Konto legst du fest: löschen, übergeben oder in einen Gedenkzustand versetzen. Dazu Testament, Patientenverfügung und Bestattungswünsche.</p>
-      </div>
-      <div class="pillar">
-        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2 1.3-4 3-4s3 1.5 3 4"/></svg></div>
-        <h3>Vertrauenspersonen</h3>
-        <p class="muted">Du bestimmst, wer im Todesfall Zugang erhält und was jede Person sieht: Kontodaten für die eine, Fotos und persönliche Nachrichten für die andere. Die Freigabe erfolgt nach einem festgelegten Prüfprozess.</p>
-      </div>
-      <div class="pillar">
-        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 16 2 2 4-4"/></svg></div>
-        <h3>Geführte Vorsorge</h3>
-        <p class="muted">Ein Assistent führt Schritt für Schritt durch die Erfassung, Erinnerungen halten alles aktuell. Starke Verschlüsselung, Speicherung in der Schweiz und eine mehrstufige Verifikation verhindern Missbrauch zu Lebzeiten.</p>
-      </div>
+  <section class="band weiss"><div class="huelle">
+    <h2>So funktioniert die Plattform</h2>
+    <ol class="schritte abstand">
+      <li><h3>Informationen organisieren</h3><p>Erfassen Sie wichtige Dokumente, Konten, Wünsche und Aufbewahrungsorte.</p></li>
+      <li><h3>Vertrauenspersonen bestimmen</h3><p>Legen Sie fest, wer Sie unterstützen und welche Informationen erhalten soll.</p></li>
+      <li><h3>Übersicht aktuell halten</h3><p>Überprüfen Sie Ihre Angaben regelmässig und behalten Sie offene Aufgaben im Blick.</p></li>
+    </ol>
+    <p class="abstand"><a class="btn haupt" href="#funktionen">Plattform kennenlernen</a></p>
+  </div></section>
+
+  <section class="band"><div class="huelle">
+    <h2>Alles Wichtige im Blick.</h2>
+    <div class="liste-funktionen abstand">
+      <div><span class="zeichen"><i data-i="layout-dashboard"></i></span><h3>Zentrale Übersicht</h3><p>Wichtige Informationen und bestehende Ablagen an einem Ort zusammenführen.</p></div>
+      <div><span class="zeichen"><i data-i="folder-open"></i></span><h3>Dokumente &amp; Ablageorte</h3><p>Dokumente hinterlegen oder festhalten, wo sich die Originale befinden.</p></div>
+      <div><span class="zeichen"><i data-i="clipboard-check"></i></span><h3>Persönliche Checkliste</h3><p>Schritt für Schritt vorgehen und offene Aufgaben erkennen.</p></div>
+      <div><span class="zeichen"><i data-i="users"></i></span><h3>Vertrauenspersonen</h3><p>Personen, Zuständigkeiten und gewünschte Zugriffsrechte festlegen.</p></div>
+      <div><span class="zeichen"><i data-i="hand-heart"></i></span><h3>Gemeinsam organisieren</h3><p>Mit Zustimmung der betroffenen Person Angehörige einbeziehen.</p></div>
+      <div><span class="zeichen"><i data-i="bell"></i></span><h3>Erinnerungen &amp; Export</h3><p>Angaben aktuell halten und die eigene Übersicht exportieren oder ausdrucken.</p></div>
+    </div>
+    <p class="abstand"><a class="btn neben" href="#funktionen">Alle Funktionen ansehen</a></p>
+  </div></section>
+
+  <section class="band salbei"><div class="huelle teilen">
+    <div class="stapel"><h2>Gemeinsam vorbereitet sein.</h2>
+      <p>Sie unterstützen Ihre Eltern oder eine nahestehende Person bei der Vorsorge? Vermacht soll Ihnen helfen, gemeinsam Ordnung zu schaffen, Zuständigkeiten zu klären und im Ernstfall wichtige Informationen wiederzufinden.</p>
+      <p>Unsere Wegleiter geben Ihnen auch unabhängig von der persönlichen Plattform Orientierung.</p>
+      <a class="btn haupt" href="#angehoerige">Mehr für Angehörige</a></div>
+    <div class="karte frei" data-demo="familie"></div>
+  </div></section>
+
+  <section class="band petrol"><div class="huelle teilen">
+    <div class="stapel"><i data-i="shield-check"></i><h2>Ihre Informationen. Ihre Entscheidungen.</h2></div>
+    <div class="stapel"><p>Selbstbestimmung und ein verantwortungsvoller Umgang mit persönlichen Informationen stehen im Mittelpunkt unseres Konzepts. Sie sollen selbst bestimmen können, welche Angaben Sie hinterlegen, wer Sie unterstützen darf und wann eine Freigabe vorgesehen ist.</p><a class="btn haupt" href="#sicherheit">Unser Sicherheitskonzept kennenlernen</a></div>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle">
+    <div class="stapel"><h2>Wissen, was wichtig ist.</h2><p>Unsere digitalen Wegleiter und Checklisten helfen Ihnen, Ihre Vorsorge zu überprüfen, Ihren digitalen Nachlass zu organisieren und Angehörige bei wichtigen Aufgaben zu unterstützen.</p></div>
+    <div class="drei abstand">
+      <a class="karte" href="#ratgeber-vorsorge"><span class="zeichen"><i data-i="file-text"></i></span><h3>Meine persönliche Vorsorge</h3><p>Patientenverfügung, Vorsorgeauftrag, Testament</p></a>
+      <a class="karte" href="#ratgeber-digital"><span class="zeichen"><i data-i="monitor"></i></span><h3>Mein digitaler Nachlass</h3><p>Onlinekonten, Dateien, digitale Vermögenswerte</p></a>
+      <a class="karte" href="#ratgeber-angehoerige"><span class="zeichen"><i data-i="hand-heart"></i></span><h3>Hilfe für Angehörige</h3><p>Erste Schritte nach einem Todesfall, administrative Aufgaben</p></a>
+    </div>
+    <p class="abstand"><a class="btn neben" href="#ratgeber">Wegleiter und Anleitungen entdecken</a></p>
+  </div></section>
+
+  <section class="band"><div class="huelle">
+    <div class="stapel"><h2>Wählen Sie, was zu Ihrer Situation passt.</h2><p>Sie möchten Ihre bestehende Vorsorge überprüfen oder Ihre Nachlassinformationen dauerhaft organisieren? Entdecken Sie die passende Möglichkeit.</p></div>
+    <div class="zwei abstand">
+      <div class="karte"><h3>Wegleiterpaket</h3><p class="preis">CHF 15 <small>einmalig</small></p><p>Einmaliger Kauf. Drei digitale Wegleiter inklusive sämtlicher Checklisten. Ideal, wenn Sie bereits einiges organisiert haben und sich einen Überblick verschaffen möchten.</p><a class="btn neben" href="#ratgeber">Wegleiter entdecken</a></div>
+      <div class="karte"><h3>Persönliche Plattform</h3><p class="preis">Ab CHF 39 <small>pro Jahr</small></p><p><b>Oder altersabhängige Einmalzahlung.</b> Persönliche Nachlassorganisation mit zentraler Übersicht, flexibler Hinterlegung, Checklisten, Vertrauenspersonen und Erinnerungen.</p><a class="btn neben" href="#funktionen">Plattform kennenlernen</a></div>
+    </div>
+    <p class="abstand"><a href="#preise">Alle Angebote vergleichen</a></p>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle teilen schmal oben">
+    <h2>Häufige Fragen</h2>
+    <div class="fragen">
+      <details><summary>Muss ich meine Dokumente alle neu hochladen?</summary><p>Nein. Das Konzept sieht vor, dass Sie auch den Aufbewahrungsort eines bereits vorhandenen Dokuments festhalten können. So können bestehende Ablagen weiterhin genutzt werden.</p></details>
+      <details><summary>Kann ich das Wegleiterpaket ohne Plattformkonto nutzen?</summary><p>Ja. Die Wegleiter sind als eigenständiges Angebot vorgesehen. Sie können Ihre persönliche Vorsorge mit den enthaltenen Checklisten selbstständig überprüfen.</p></details>
+      <details><summary>Kann mich eine angehörige Person unterstützen?</summary><p>Vermacht sieht eine gemeinsame Organisation mit Ihrer Zustimmung vor. Sie sollen selbst festlegen können, wer welche Informationen einsehen oder bearbeiten darf.</p></details>
+      <details><summary>Ersetzt Vermacht ein Testament oder eine rechtliche Beratung?</summary><p>Nein. Vermacht unterstützt die persönliche Organisation und Orientierung. Rechtsgültige Dokumente und individuelle rechtliche Beratung werden dadurch nicht ersetzt.</p></details>
+      <details><summary>Ist Vermacht bereits verfügbar?</summary><p>Vermacht befindet sich in der Entwicklung. Die aktuelle Version ist ein Prototyp zur Erprobung der Idee. Bitte hinterlegen Sie keine echten Nachlassdaten oder Zugangsinformationen.</p></details>
     </div>
   </div></section>
 
-  <section class="band alt"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">So funktioniert es</span><h2>Vom ersten Eintrag bis zur Freigabe</h2></div>
-    <div class="steps">
-      <div><span class="n">Schritt 1</span><h3>Erfassen</h3><p class="muted">Der Assistent fragt Konten, Dokumente und Wünsche in kleinen Etappen ab. Dauer: etwa 20 Minuten.</p></div>
-      <div><span class="n">Schritt 2</span><h3>Personen bestimmen</h3><p class="muted">Du wählst Vertrauenspersonen und legst fest, wer welche Bereiche sehen darf.</p></div>
-      <div><span class="n">Schritt 3</span><h3>Aktuell halten</h3><p class="muted">Alle 3, 6 oder 12 Monate erinnert dich Vermacht daran, deine Angaben kurz zu prüfen.</p></div>
-      <div><span class="n">Schritt 4</span><h3>Freigabe im Ernstfall</h3><p class="muted">Nach Meldung, Nachweis, Bestätigung durch eine zweite Person und einer Wartefrist werden die Inhalte freigegeben.</p></div>
+  <section class="band petrol"><div class="huelle stapel">
+    <h2>Heute Klarheit schaffen. Morgen Angehörige entlasten.</h2><p>Finden Sie den passenden Einstieg in Ihre Nachlassorganisation.</p>
+    <div class="reihe"><a class="btn haupt" href="#funktionen">Plattform kennenlernen</a><a class="btn neben" href="#ratgeber">Wegleiter entdecken</a></div>
+  </div></section>
+</div>
+
+<!-- ==================== 1.2 FUNKTIONEN ==================== -->
+<div class="ansicht" data-view="funktionen" hidden>
+  <section class="held"><div class="huelle teilen">
+    <div class="stapel" style="gap:22px"><h1>Alles Wichtige im Blick. Schritt für Schritt.</h1>
+      <p class="gross">Ihre Vorsorgedokumente, digitalen Konten und persönlichen Wünsche müssen nicht alle am selben Ort liegen. Mit Vermacht können Sie eine zentrale Übersicht erstellen, bestehende Ablagen erfassen und festhalten, wer Sie bei der Organisation unterstützen soll.</p>
+      <div class="reihe"><a class="btn haupt" href="#anmelden">Demo ausprobieren</a><a class="btn neben" href="#preise">Angebote vergleichen</a></div></div>
+    <div class="karte frei" data-demo="fortschritt"></div>
+  </div></section>
+
+  <section class="band"><div class="huelle">
+    <h2>Ihre persönliche Übersicht</h2>
+    <div class="drei abstand">
+      <a class="karte" href="#app"><span class="zeichen"><i data-i="layout-dashboard"></i></span><h3>Persönliches Dashboard</h3><p>Sehen Sie auf einen Blick, welche Aufgaben Sie bereits erledigt haben, was noch offen ist und welche Angaben überprüft werden sollten. So können Sie in Ihrem eigenen Tempo vorgehen.</p></a>
+      <a class="karte" href="#app-vorsorge"><span class="zeichen"><i data-i="clipboard-check"></i></span><h3>Meine Vorsorge</h3><p>Organisieren Sie Ihre Patientenverfügung, Ihren Vorsorgeauftrag und Ihr Testament. Eine persönliche Checkliste und verständliche Anleitungen helfen Ihnen, bestehende Dokumente zu überprüfen und fehlende Informationen zu ergänzen.</p></a>
+      <a class="karte" href="#app-dokumente"><span class="zeichen"><i data-i="folder-open"></i></span><h3>Dokumente &amp; Ablageorte</h3><p>Sie müssen nicht sämtliche Unterlagen neu digitalisieren. Hinterlegen Sie ein Dokument oder halten Sie fest, wo sich das Original befindet, beispielsweise in einem Aktenordner oder bei einem Notariat.</p></a>
+    </div>
+    <div class="zwei" style="margin-top:22px">
+      <a class="karte" href="#app-finanzen"><span class="zeichen"><i data-i="wallet"></i></span><h3>Finanzen &amp; Versicherungen</h3><p>Erstellen Sie eine Übersicht über Bankverbindungen, Versicherungen, Vorsorgeguthaben, Vermögenswerte und laufende Verpflichtungen. Erfassen Sie die zuständigen Stellen und Aufbewahrungsorte, ohne vertrauliche Bankzugangsdaten hinterlegen zu müssen.</p></a>
+      <a class="karte" href="#app-digital"><span class="zeichen"><i data-i="monitor"></i></span><h3>Digitaler Nachlass</h3><p>Behalten Sie Ihre Onlinekonten, Abonnemente, digitalen Dateien und Vermögenswerte im Blick. Halten Sie fest, wo wichtige Informationen zu finden sind und was später mit den jeweiligen Konten geschehen soll.</p></a>
+    </div>
+    <p class="abstand klein leise">Jede Karte führt direkt zur passenden Ansicht in der Demo.</p>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle">
+    <h2>Persönliche Wünsche und gemeinsame Organisation</h2>
+    <div class="drei abstand">
+      <a class="karte" href="#app-wuensche"><span class="zeichen"><i data-i="heart"></i></span><h3>Persönliche Wünsche</h3><p>Halten Sie fest, was Ihnen wichtig ist. Dazu gehören beispielsweise Bestattungswünsche, persönliche Erinnerungen, besondere Gegenstände und Personen, die im Todesfall informiert werden sollen.</p></a>
+      <a class="karte" href="#app-personen"><span class="zeichen"><i data-i="users"></i></span><h3>Vertrauenspersonen</h3><p>Bestimmen Sie Personen, die Sie unterstützen oder später bestimmte Informationen erhalten sollen. Das Konzept von Vermacht sieht vor, dass Sie Zuständigkeiten und gewünschte Zugriffsrechte individuell festlegen können.</p></a>
+      <a class="karte" href="#app-familie"><span class="zeichen"><i data-i="hand-heart"></i></span><h3>Familienbereich</h3><p>Organisieren Sie Ihre Vorsorge auf Wunsch gemeinsam mit Angehörigen. Entscheiden Sie selbst, wer Sie bei der Erfassung und Aktualisierung Ihrer Informationen unterstützen darf.</p></a>
+    </div>
+    <p class="abstand"><a class="btn neben" href="#angehoerige">Mehr für Angehörige</a></p>
+  </div></section>
+
+  <section class="band"><div class="huelle">
+    <h2>Langfristig den Überblick behalten</h2>
+    <div class="zwei abstand">
+      <a class="karte" href="#app-einstellungen"><span class="zeichen"><i data-i="bell"></i></span><h3>Erinnerungen</h3><p>Ihre Lebenssituation und Ihre Unterlagen können sich verändern. Mit regelmässigen Erinnerungen behalten Sie den Überblick darüber, welche Angaben Sie überprüfen oder aktualisieren möchten.</p></a>
+      <a class="karte" href="#app-einstellungen"><span class="zeichen"><i data-i="download"></i></span><h3>Datenexport &amp; Ausdruck</h3><p>Ihre Übersicht soll auch ausserhalb der Plattform nutzbar bleiben. Vorgesehen sind ein verständlicher Export und eine druckbare Fassung Ihrer ausgewählten Informationen.</p></a>
+    </div>
+    <p class="abstand"><a class="btn neben" href="#sicherheit">Unser Sicherheitskonzept kennenlernen</a></p>
+  </div></section>
+
+  <section class="band salbei"><div class="huelle teilen">
+    <h2>Welcher Einstieg passt zu Ihnen?</h2>
+    <div class="stapel"><p>Sie möchten Ihre bestehende Vorsorge selbstständig überprüfen, ohne eine Plattform zu nutzen? Unser Wegleiterpaket mit drei digitalen Wegleitern und sämtlichen Checklisten bietet Ihnen eine eigenständige Orientierung für einmalig CHF 15. Für die langfristige Organisation Ihrer Informationen ist die persönliche Plattform vorgesehen.</p>
+      <div class="reihe"><a class="btn haupt" href="#ratgeber">Wegleiter entdecken</a><a class="btn neben" href="#preise">Angebote vergleichen</a></div></div>
+  </div></section>
+
+  <section class="band petrol"><div class="huelle stapel">
+    <h2>Heute Klarheit schaffen. Morgen Angehörige entlasten.</h2><p>Probieren Sie aus, wie die persönliche Nachlassorganisation mit Vermacht aussehen könnte.</p>
+    <a class="btn haupt" href="#anmelden">Demo ausprobieren</a>
+    <p class="klein">Vermacht befindet sich in der Entwicklung. Die Demo verwendet fiktive Daten und veranschaulicht geplante Funktionen. Bitte erfassen Sie keine echten persönlichen Nachlassinformationen oder Zugangsdaten.</p>
+  </div></section>
+</div>
+
+<!-- ==================== 1.3 FÜR ANGEHÖRIGE ==================== -->
+<div class="ansicht" data-view="angehoerige" hidden>
+  <section class="held"><div class="huelle teilen">
+    <div class="stapel" style="gap:22px"><h1>Gemeinsam vorsorgen. Füreinander da sein.</h1>
+      <p class="gross">Sie möchten Ihre Eltern, Ihren Partner oder eine andere nahestehende Person bei der Nachlassorganisation unterstützen? Oft sind die wichtigsten Unterlagen bereits vorhanden. Doch nicht immer ist klar, wo sie liegen, welche Wünsche bestehen und wer im Ernstfall welche Aufgaben übernehmen soll.</p>
+      <p>Vermacht soll Ihnen helfen, diese Fragen gemeinsam zu klären. Schritt für Schritt und mit Respekt vor den persönlichen Entscheidungen Ihrer Angehörigen.</p>
+      <div class="reihe"><a class="btn haupt" href="#angehoerige-lebzeiten">Gemeinsam vorsorgen</a><a class="btn neben" href="#angehoerige-todesfall">Hilfe im Todesfall</a></div></div>
+    <div class="karte frei" data-demo="familie"></div>
+  </div></section>
+
+  <section class="band" id="angehoerige-lebzeiten"><div class="huelle">
+    <h2>Unterstützung zu Lebzeiten</h2>
+    <div class="drei abstand">
+      <div class="karte"><span class="zeichen"><i data-i="message-circle"></i></span><h3>Ein Gespräch ist ein guter Anfang.</h3><p>Über die eigene Vorsorge zu sprechen, fällt nicht immer leicht. Eine gemeinsame Übersicht und verständliche Checklisten können den Einstieg erleichtern. Sie müssen nicht alles neu organisieren. Oft genügt es, bestehende Dokumente, Ablageorte und Zuständigkeiten festzuhalten.</p></div>
+      <div class="karte"><span class="zeichen"><i data-i="folder-open"></i></span><h3>Gemeinsam Ordnung schaffen</h3><p>Unterstützen Sie Ihre Angehörigen dabei, wichtige Unterlagen zu erfassen, digitale Konten zu ordnen und offene Aufgaben zu erkennen. Auf Wunsch können Informationen auch als Übersicht ausgedruckt und gemeinsam besprochen werden.</p></div>
+      <div class="karte"><span class="zeichen"><i data-i="compass"></i></span><h3>Die Entscheidungen bleiben bei Ihren Angehörigen.</h3><p>Wer Unterstützung erhält, soll selbst bestimmen können, welche Informationen geteilt werden und wer bei der Organisation mithelfen darf. Eine Einladung in den Familienbereich soll nicht automatisch Zugriff auf sämtliche persönlichen Daten ermöglichen.</p></div>
+    </div>
+    <p class="abstand"><a class="btn haupt" href="#app-familie">Familienbereich in der Demo kennenlernen</a></p>
+  </div></section>
+
+  <section class="band weiss" id="angehoerige-todesfall"><div class="huelle teilen oben">
+    <div class="stapel"><h2>Wenn vieles auf einmal zu erledigen ist.</h2>
+      <p>Nach dem Verlust eines nahestehenden Menschen kommen oft viele organisatorische Fragen hinzu. Wo befinden sich wichtige Unterlagen? Welche Stellen müssen kontaktiert werden? Welche Verträge und digitalen Konten bestehen?</p>
+      <p>Vermacht möchte Ihnen in dieser Situation Orientierung geben. Die vorgesehenen Wegleiter und Checklisten helfen Ihnen dabei, Aufgaben zu überblicken und das weitere Vorgehen zu planen.</p>
+      <a class="btn haupt" href="#ratgeber-angehoerige">Wegleiter für Angehörige entdecken</a></div>
+    <div class="stapel"><h3>Persönliche Informationen gezielt freigeben</h3>
+      <p>Hat die verstorbene Person Vermacht genutzt, sollen berechtigte Vertrauenspersonen nach einer entsprechenden Prüfung auf die für sie vorgesehenen Informationen zugreifen können. Die geplante Freigabe richtet sich nach den festgelegten Berechtigungen und den rechtlichen Voraussetzungen.</p>
+      <p>Allgemeine Hilfestellungen sollen auch dann verfügbar sein, wenn kein persönlicher Nachlass bei Vermacht hinterlegt wurde.</p>
+      <a class="btn neben" href="#sicherheit-freigabe">Freigabeprozess kennenlernen</a></div>
+  </div></section>
+
+  <section class="band salbei"><div class="huelle teilen">
+    <div class="stapel"><h2>Orientierung ohne Plattformkonto</h2><p>Sie oder Ihre Angehörigen haben bereits vieles geregelt und möchten lediglich prüfen, ob wichtige Punkte berücksichtigt wurden? Sie können die Unterlagen selbstständig oder gemeinsam durcharbeiten, ohne eine persönliche Nachlassverwaltung einzurichten.</p></div>
+    <div class="karte frei"><h3>Wegleiterpaket</h3><p class="preis">CHF 15 <small>einmalig</small></p><p>Drei digitale Wegleiter inklusive sämtlicher Checklisten.</p><div class="reihe"><a class="btn haupt" href="#ratgeber">Wegleiter entdecken</a><a class="btn neben" href="#preise">Angebote vergleichen</a></div></div>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle teilen schmal oben">
+    <h2>Häufige Fragen</h2>
+    <div class="fragen">
+      <details><summary>Kann ich für meine Eltern eine Übersicht erstellen?</summary><p>Die gemeinsame Organisation ist mit Zustimmung der betroffenen Person und im Rahmen der eingeräumten Berechtigungen vorgesehen.</p></details>
+      <details><summary>Erhalte ich als Angehörige oder Angehöriger automatisch Zugriff?</summary><p>Nein. Die vorgesehene Unterstützung zu Lebzeiten und die Freigabe nach einem Todesfall werden getrennt geregelt. Die Rolle als Vertrauensperson ersetzt keine rechtliche Berechtigung.</p></details>
     </div>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Warum nicht einfach…?</span><h2>Bestehende Lösungen decken nur einen Teil ab</h2></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Lösung</th><th>Online-Konten</th><th>Dokumente &amp; Wünsche</th><th>Gezielte Rechte pro Person</th><th>Geregelte Freigabe im Todesfall</th></tr></thead>
-      <tbody>
-        <tr><td>Passwortliste auf Papier / im Testament</td><td class="yes">teilweise</td><td class="no">–</td><td class="no">–</td><td class="no">erst bei Testamentseröffnung</td></tr>
-        <tr><td>Ordner zu Hause</td><td class="no">meist nicht</td><td class="yes">ja</td><td class="no">–</td><td class="no">wer ihn findet</td></tr>
-        <tr><td>Herkömmlicher Passwort-Manager</td><td class="yes">ja</td><td class="no">–</td><td class="no">eingeschränkt</td><td class="no">–</td></tr>
-        <tr><td>Nachlassfunktionen der Plattformen</td><td class="yes">je Plattform einzeln</td><td class="no">–</td><td class="no">je Plattform</td><td class="yes">je Plattform</td></tr>
-        <tr class="us"><td><b>Vermacht</b></td><td class="yes">alle an einem Ort</td><td class="yes">ja</td><td class="yes">ja</td><td class="yes">mehrstufig geprüft</td></tr>
-      </tbody>
-    </table></div>
+  <section class="band petrol"><div class="huelle stapel">
+    <h2>Heute Klarheit schaffen. Morgen Angehörige entlasten.</h2><a class="btn haupt" href="#anmelden">Demo ausprobieren</a>
+    <p class="klein">Vermacht befindet sich in der Entwicklung. Die Demo veranschaulicht geplante Funktionen anhand fiktiver Daten. Bitte geben Sie keine echten Nachlassinformationen oder Zugangsdaten ein.</p>
+  </div></section>
+</div>
+
+<!-- ==================== 1.4 RATGEBER & HILFE ==================== -->
+<div class="ansicht" data-view="ratgeber" hidden>
+  <section class="held klein-held"><div class="huelle stapel" style="gap:22px">
+    <h1>Wissen, was wichtig ist.</h1>
+    <p class="gross">Sie haben bereits einiges geregelt und möchten wissen, ob Sie an alles Wesentliche gedacht haben? Oder möchten Sie Ihre Nachlassorganisation Schritt für Schritt angehen? Unsere digitalen Wegleiter und Checklisten geben Ihnen Orientierung, ohne dass Sie Ihre bestehenden Ablagen verändern müssen.</p>
+    <div class="reihe"><a class="btn haupt" href="#ratgeber-wegleiter">Wegleiter entdecken</a><a class="btn neben" href="#ratgeber-patientenverfuegung">Beispielanleitung lesen</a></div>
+  </div></section>
+  <section class="band" id="ratgeber-wegleiter"><div class="huelle">
+    <h2>Unsere digitalen Wegleiter</h2>
+    <div class="drei abstand" id="wegleiterkarten"></div>
+    <div class="hinweis" style="margin-top:26px;background:var(--salbei-2)"><div><p class="preis">CHF 15 <small>einmalig</small></p><p>Für alle drei digitalen Wegleiter inklusive sämtlicher Checklisten. Einmaliger Kauf, ohne persönliches Plattformkonto.</p></div><div class="reihe"><a class="btn haupt" href="#ratgeber-paket">Wegleiterpaket ansehen</a><a class="btn neben" href="#preise">Angebote vergleichen</a></div></div>
+  </div></section>
+  <section class="band weiss"><div class="huelle teilen">
+    <h2>So können Sie die Wegleiter nutzen</h2>
+    <div class="stapel"><p>Lesen Sie die Anleitungen in Ihrem eigenen Tempo, gehen Sie die Checklisten durch und halten Sie offene Aufgaben fest. Die Checklisten sind zum Ausdrucken vorgesehen. Wenn Sie Ihre Informationen längerfristig digital verwalten möchten, können Sie die persönliche Plattform kennenlernen.</p>
+      <div class="reihe"><a class="btn haupt" href="#ratgeber-patientenverfuegung">Kostenlose Beispielanleitung öffnen</a><a class="btn neben" href="#funktionen">Plattform kennenlernen</a></div>
+      <p class="klein leise">Vermacht befindet sich in der Entwicklung. In dieser Demo werden nur ausgewählte Inhalte exemplarisch gezeigt. Es findet kein tatsächlicher Kauf statt.</p></div>
+  </div></section>
+</div>
+<!-- Anleitung, Wegleiter, Paket und Checkliste: Inhalt kommt aus js/daten.js -->
+<div class="ansicht" data-view="ratgeber-detail" hidden></div>
+
+<!-- ==================== 1.5 SICHERHEIT ==================== -->
+<div class="ansicht" data-view="sicherheit" hidden>
+  <section class="held klein-held"><div class="huelle teilen">
+    <div class="stapel" style="gap:22px"><h1>Ihre Informationen. Ihre Entscheidungen.</h1>
+      <p class="gross">Nachlassinformationen sind persönlich. Deshalb soll Vermacht Ihnen die Möglichkeit geben, selbst zu entscheiden, welche Angaben Sie hinterlegen, wer Sie unterstützen darf und wann ausgewählte Informationen zugänglich werden. Datenschutz und ein verantwortungsvoller Umgang mit Ihren Daten stehen im Mittelpunkt unseres Konzepts.</p>
+      <a class="btn haupt" href="#sicherheit-daten">Unser Sicherheitskonzept entdecken</a></div>
+    <div class="karte frei"><span class="zeichen"><i data-i="shield-check"></i></span><h3>Entwicklungsstand</h3><p>Vermacht ist ein Prototyp. Die nachfolgend beschriebenen Sicherheitsfunktionen sind geplant und werden in der Demo veranschaulicht. Bitte geben Sie keine echten Nachlassinformationen ein.</p></div>
   </div></section>
 
-  <section class="band alt"><div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Dein Nutzen</span><h2>Vorsorgen, ohne dass es schwerfällt</h2></div>
-    <div class="benefits">
-      <div><b>Angehörige werden entlastet</b><span class="muted">Sie erhalten im Ernstfall direkt die richtigen Informationen, ohne Passwortsuche oder rechtliche Umwege.</span></div>
-      <div><b>Du behältst die Kontrolle</b><span class="muted">Gezielte Zugriffsrechte: Du entscheidest, wer was sieht.</span></div>
-      <div><b>Erinnerungen bleiben erhalten</b><span class="muted">Fotos und persönliche Nachrichten werden bewusst weitergegeben.</span></div>
-      <div><b>Innerer Frieden</b><span class="muted">Alles ist geregelt und bleibt dank Erinnerungen aktuell.</span></div>
-      <div><b>Mehr Ordnung schon heute</b><span class="muted">Der Tresor ist bereits zu Lebzeiten ein Ordnungs-Tool für dein digitales Leben.</span></div>
-      <div><b>Sicher in der Schweiz</b><span class="muted">Verschlüsselte Speicherung in der Schweiz und mehrstufige Verifikation des Todesfalls.</span></div>
+  <section class="band" id="sicherheit-daten"><div class="huelle">
+    <div class="stapel"><h2>Sie entscheiden, was Sie hinterlegen.</h2><p>Nicht alle Unterlagen müssen digital gespeichert werden. Halten Sie auf Wunsch nur fest, dass ein Dokument existiert und wo sich das Original befindet. Besonders sensible Informationen wie Passwörter, Bankzugangsdaten oder private Schlüssel sollen in dafür geeigneten separaten Ablagen bleiben.</p></div>
+    <div class="zwei abstand">
+      <div class="karte"><span class="zeichen"><i data-i="file-text"></i></span><h3>Dokument hinterlegen</h3><p>Sie ergänzen zusätzlich zum Original eine digitale Kopie.</p></div>
+      <div class="karte"><span class="zeichen"><i data-i="map-pin"></i></span><h3>Nur den Aufbewahrungsort erfassen</h3><p>Das Original bleibt, wo es ist. Sie notieren lediglich, wo es zu finden ist.</p></div>
     </div>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="cta">
-      <span class="eyebrow" style="color:inherit;opacity:.8">Hilf uns beim Testen</span>
-      <h2>Probiere den Prototyp aus und sag uns deine Meinung.</h2>
-      <p>Lege im Assistenten einen Beispiel-Nachlass an, schau dir an, was Angehörige im Ernstfall sehen, und beantworte danach sieben kurze Fragen.</p>
-      <div class="row"><a class="btn" href="#assistent">Test starten</a><a class="btn btn-ghost" style="color:inherit;border-color:currentColor" href="#feedback">Direkt zum Feedback</a></div>
+  <section class="band weiss"><div class="huelle">
+    <div class="stapel"><h2>Vertraulichkeit von Anfang an mitdenken.</h2><p>Für die spätere Plattform streben wir eine Datenhaltung in der Schweiz, eine geeignete Verschlüsselung und eine zusätzliche Absicherung der Anmeldung an. Der Zugriff auf persönliche Informationen soll auf das notwendige Mass begrenzt werden. Unabhängige Sicherheitsprüfungen sind vor einem produktiven Einsatz vorgesehen.</p></div>
+    <div class="vier abstand">
+      <div class="karte"><span class="zeichen"><i data-i="server"></i></span><h3>Datenhaltung in der Schweiz</h3><span class="st arbeit">Geplant</span></div>
+      <div class="karte"><span class="zeichen"><i data-i="lock"></i></span><h3>Geeignete Verschlüsselung</h3><span class="st arbeit">Geplant</span></div>
+      <div class="karte"><span class="zeichen"><i data-i="key-round"></i></span><h3>Zusätzlicher Anmeldeschutz</h3><span class="st arbeit">Geplant</span></div>
+      <div class="karte"><span class="zeichen"><i data-i="search-check"></i></span><h3>Unabhängige Prüfung</h3><span class="st arbeit">Geplant</span></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="huelle teilen">
+    <div class="stapel"><h2>Unterstützung, ohne die Kontrolle abzugeben.</h2><p>Sie sollen selbst bestimmen können, welche Personen Sie bei der Organisation unterstützen und welche Bereiche sie einsehen oder bearbeiten dürfen. Eine Einladung in den Familienbereich soll keinen automatischen Zugriff auf sämtliche Informationen ermöglichen. Vorgesehen ist, dass Berechtigungen jederzeit überprüft, angepasst oder entzogen werden können.</p><a class="btn neben" href="#angehoerige">Mehr über die gemeinsame Organisation erfahren</a></div>
+    <div><table class="tabelle stapelbar"><thead><tr><th>Bereich</th><th>Claudia</th><th>Nina</th></tr></thead><tbody>
+      <tr><th scope="row">Meine Vorsorge</th><td data-l="Claudia">Ansehen</td><td data-l="Nina">Kein Zugriff</td></tr>
+      <tr><th scope="row">Finanzen &amp; Versicherungen</th><td data-l="Claudia">Kein Zugriff</td><td data-l="Nina">Kein Zugriff</td></tr>
+      <tr><th scope="row">Digitaler Nachlass</th><td data-l="Claudia">Kein Zugriff</td><td data-l="Nina">Bearbeiten</td></tr>
+      <tr><th scope="row">Persönliche Wünsche</th><td data-l="Claudia">Ansehen</td><td data-l="Nina">Kein Zugriff</td></tr>
+    </tbody></table><p class="klein leise" style="margin-top:10px">Beispiel mit zwei fiktiven Vertrauenspersonen.</p></div>
+  </div></section>
+
+  <section class="band salbei" id="sicherheit-freigabe"><div class="huelle">
+    <div class="stapel"><h2>Freigabe nach einem Todesfall: Informationen an die richtigen Menschen weitergeben.</h2><p>Eine benannte Vertrauensperson soll nicht allein aufgrund ihrer Benennung Zugriff erhalten. Vor der Freigabe sind eine Prüfung des Todesfalls, der Identität und der erforderlichen Berechtigung vorgesehen. Nur die für diese Person bestimmten und rechtlich freigabefähigen Informationen sollen zugänglich werden.</p></div>
+    <ol class="schritte abstand">
+      <li><h3>Freigabe beantragen</h3><p>Eine vorgesehene Vertrauensperson meldet den Todesfall und beantragt Zugriff.</p></li>
+      <li><h3>Angaben überprüfen</h3><p>Die erforderlichen Nachweise und Berechtigungen werden geprüft. Je nach Inhalt können zusätzliche Prüfungen nötig sein.</p></li>
+      <li><h3>Informationen freigeben</h3><p>Erst nach erfolgreicher Prüfung sollen die dafür vorgesehenen Informationen zugänglich werden.</p></li>
+    </ol>
+    <div class="stapel abstand"><p>Eine Freigabe über Vermacht ersetzt weder eine gesetzliche Berechtigung noch die Verfahren von Banken, Behörden oder anderen Anbietern.</p><a class="btn neben" href="#app-freigabe">Ablauf in der Demo ansehen</a></div>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle teilen">
+    <div class="stapel"><h2>Ihre Übersicht soll Ihnen gehören.</h2><p>Sie sollen Ihre eigenen Informationen in einer verständlichen Form exportieren und ausgewählte Angaben ausdrucken können. Auch für den Fall, dass Vermacht den Betrieb eines Tages einstellt, soll ein Konzept zur geordneten Datenrückgabe vorgesehen werden. So bleibt Ihre persönliche Organisation möglichst unabhängig von einer einzelnen Plattform.</p></div>
+    <figure class="druck" style="gap:12px;padding:30px;box-shadow:0 14px 30px rgba(23,63,74,.14)"><h3>Persönliche Übersicht</h3><dl class="angaben klein"><dt>Patientenverfügung</dt><dd>Vorsorgeordner zu Hause</dd><dt>Vorsorgeauftrag</dt><dd>Vorsorgeordner zu Hause</dd><dt>Hausratversicherung</dt><dd>Versicherungsordner zu Hause</dd></dl><figcaption class="klein leise">Beispiel einer druckbaren Übersicht mit fiktiven Angaben</figcaption></figure>
+  </div></section>
+
+  <section class="band"><div class="huelle teilen schmal oben">
+    <div class="stapel"><h2>Häufige Fragen</h2><div class="reihe"><a class="btn haupt" href="#anmelden">Demo ausprobieren</a><a class="btn neben" href="#ueber-uns-kontakt">Fragen zu Vermacht</a></div></div>
+    <div class="fragen">
+      <details><summary>Muss ich meine Passwörter bei Vermacht speichern?</summary><p>Nein. Die geplante Plattform soll eine Übersicht und Hinweise auf bestehende sichere Ablagen ermöglichen, ohne dass Sie geheime Zugangsdaten hinterlegen müssen.</p></details>
+      <details><summary>Erhalten meine Angehörigen automatisch Zugriff?</summary><p>Nein. Unterstützung zu Lebzeiten und die spätere Freigabe sind getrennt vorgesehen. Die jeweiligen Berechtigungen und Voraussetzungen müssen erfüllt sein.</p></details>
+      <details><summary>Sind die Sicherheitsfunktionen bereits verfügbar?</summary><p>Nein. Die aktuelle Demo zeigt das geplante Konzept mit fiktiven Daten. Sie ist nicht für die Speicherung echter persönlicher Unterlagen bestimmt.</p></details>
     </div>
   </div></section>
 </div>
 
-<!-- ===================== APP ===================== -->
-<div data-view="app" hidden>
-  <div class="wrap app">
-    <aside class="side" aria-label="Bereiche des Tresors">
-      <div class="who"><div class="eyebrow">Beispielprofil</div><b id="ownerName">Martin Keller</b><div class="muted" style="font-size:.85rem">Fiktive Testdaten</div></div>
-      <a href="#app" data-sub="app">Übersicht</a>
-      <a href="#tresor" data-sub="tresor">Konten <span class="count" id="cAcc"></span></a>
-      <a href="#dokumente" data-sub="dokumente">Dokumente &amp; Wünsche <span class="count" id="cDoc"></span></a>
-      <a href="#personen" data-sub="personen">Vertrauenspersonen <span class="count" id="cPer"></span></a>
-      <a href="#assistent" data-sub="assistent">Geführter Assistent</a>
-      <a href="#ernstfall" data-sub="ernstfall">Ablauf im Ernstfall</a>
-    </aside>
-    <div id="pane" class="pane"></div>
-  </div>
-</div>
+<!-- ==================== 1.6 PREISE ==================== -->
+<div class="ansicht" data-view="preise" hidden>
+  <section class="held klein-held"><div class="huelle stapel"><h1>Vorsorgen, wie es zu Ihnen passt.</h1>
+    <p class="gross">Sie haben bereits einiges organisiert und möchten Ihre Vorsorge überprüfen? Oder möchten Sie Ihre persönlichen Informationen langfristig an einem Ort verwalten? Bei Vermacht wählen Sie den Einstieg, der zu Ihrer Situation passt.</p></div></section>
 
-<!-- ===================== ANGEHÖRIGE ===================== -->
-<div data-view="angehoerige" hidden>
-  <section class="band"><div class="wrap pane" id="relPane"></div></section>
-</div>
+  <section class="band"><div class="huelle">
+    <h2>Wegleiterpaket</h2>
+    <div class="karte abstand" style="display:grid"><div class="teilen schmal oben" style="width:100%">
+      <div class="stapel"><p class="preis">CHF 15 <small>einmalig</small></p><p>Drei digitale Wegleiter inklusive praktischer Checklisten. Ideal, wenn Sie Ihre bestehenden Ablagen beibehalten und sich selbstständig einen Überblick verschaffen möchten.</p><p><b>Einmaliger Kauf. Ohne Abonnement. Ohne persönliches Plattformkonto.</b></p></div>
+      <div class="stapel"><ul class="haken" id="paketliste"></ul><div class="reihe"><a class="btn haupt" href="#ratgeber-paket">Wegleiterpaket entdecken</a><a class="btn neben" href="#ratgeber-patientenverfuegung">Kostenlose Leseprobe öffnen</a></div></div>
+    </div></div>
 
-<!-- ===================== FEEDBACK ===================== -->
-<div data-view="feedback" hidden>
-  <section class="band"><div class="wrap" style="max-width:820px">
-    <div class="sec-head"><span class="eyebrow">Nutzertest</span><h2>Wie hat dir der Prototyp gefallen?</h2><p class="lead">Deine Antworten helfen uns, das Konzept zu verbessern. Sie bleiben nur in diesem Browser gespeichert und sind anonym.</p></div>
-    <form id="fbForm" class="panel" novalidate>
-      <div class="q"><label>1. Wie gross ist das Problem für dich, dass digitale Informationen im Todesfall schwer auffindbar sind?</label><div class="scale" data-name="problem"></div><span class="muted" style="font-size:.85rem">1 = gar kein Problem · 5 = sehr grosses Problem</span></div>
-      <div class="q"><label>2. Wie verständlich war der Prototyp?</label><div class="scale" data-name="verstaendlich"></div><span class="muted" style="font-size:.85rem">1 = gar nicht · 5 = sehr verständlich</span></div>
-      <div class="q"><label>3. Wie sehr würdest du Vermacht deine Daten anvertrauen?</label><div class="scale" data-name="vertrauen"></div><span class="muted" style="font-size:.85rem">1 = gar nicht · 5 = voll und ganz</span></div>
-      <div class="q"><label for="fbFeature">4. Welche Funktion ist für dich am wertvollsten?</label>
-        <select id="fbFeature" name="feature"><option value="">Bitte wählen</option><option>Digitaler Tresor für Konten</option><option>Entscheid pro Konto (löschen/übergeben/Gedenken)</option><option>Rechte pro Vertrauensperson</option><option>Dokumente &amp; Bestattungswünsche</option><option>Persönliche Nachrichten an Angehörige</option><option>Geführter Assistent mit Erinnerungen</option><option>Geprüfte Freigabe im Todesfall</option></select></div>
-      <div class="q"><label for="fbPay">5. Wie viel würdest du dafür bezahlen?</label>
-        <select id="fbPay" name="pay"><option value="">Bitte wählen</option><option>Nichts, nur gratis</option><option>bis CHF 3 pro Monat</option><option>CHF 3–6 pro Monat</option><option>CHF 6–10 pro Monat</option><option>mehr als CHF 10 pro Monat</option><option>lieber Einmalzahlung (z. B. CHF 99–199)</option></select></div>
-      <div class="q"><label for="fbAge">6. Altersgruppe</label>
-        <select id="fbAge" name="age"><option value="">Bitte wählen</option><option>unter 30</option><option>30–44</option><option>45–59</option><option>60–74</option><option>75+</option></select></div>
-      <div class="q"><label for="fbText">7. Was fehlt dir, was würdest du ändern, was hat dich überzeugt?</label><textarea id="fbText" name="text" placeholder="Deine Gedanken…"></textarea></div>
-      <div class="row" style="padding-top:12px"><button class="btn btn-primary" type="submit">Antwort speichern</button><span class="muted" id="fbMsg" role="status"></span></div>
-    </form>
+    <div class="stapel" style="margin-top:64px"><h2>Persönliche Plattform</h2><p>Organisieren Sie wichtige Informationen und Ablageorte, behalten Sie offene Aufgaben im Blick und bestimmen Sie, wer Sie unterstützen soll. Wählen Sie zwischen Jahreszahlung und Einmalzahlung das Angebot, das zu Ihrer persönlichen oder familiären Situation passt.</p></div>
+    <div class="drei abstand">
+      <div class="karte"><h3>Einzelabonnement</h3><p class="preis">CHF 39 <small>pro Jahr</small></p><ul class="haken"><li><i data-i="check"></i>Für eine Person</li><li><i data-i="check"></i>Jährliche Zahlung</li></ul></div>
+      <div class="karte"><h3>Familienabonnement</h3><p class="preis">CHF 59 <small>pro Jahr</small></p><ul class="haken"><li><i data-i="check"></i>Für zwei bis vier Personen</li><li><i data-i="check"></i>Jährliche Zahlung</li></ul></div>
+      <div class="karte"><h3>Einmalzahlung</h3><p class="preis" style="font-size:1.6rem">Altersabhängiger Preis</p><ul class="haken"><li><i data-i="check"></i>Einmaliger Betrag</li><li><i data-i="check"></i>Ratenzahlung vorgesehen</li></ul><p class="klein leise">Die Höhe wird noch festgelegt.</p></div>
+    </div>
+    <div class="reihe abstand"><a class="btn haupt" href="#anmelden">Demo ausprobieren</a><a class="btn neben" href="#funktionen">Plattform kennenlernen</a></div>
+    <p class="abstand klein leise">Vermacht befindet sich in der Entwicklung. Die dargestellten Angebote dienen der Veranschaulichung des Geschäftsmodells. In dieser Demo findet kein tatsächlicher Kauf statt.</p>
+  </div></section>
 
-    <div class="panel" style="margin-top:28px;display:grid;gap:16px">
-      <div class="pane-head"><div><span class="eyebrow">Für das Projektteam</span><h3>Gesammelte Antworten auf diesem Gerät: <span id="fbCount">0</span></h3></div>
-        <div class="row"><button class="btn btn-ghost btn-sm" type="button" id="fbCopy">Als Tabelle kopieren</button><button class="btn btn-danger btn-sm" type="button" id="fbClear">Alle löschen</button></div></div>
-      <div id="fbSummary" class="muted"></div>
-      <div class="table-wrap" id="fbTableWrap" hidden><table id="fbTable"></table></div>
-      <textarea id="fbExport" hidden readonly aria-label="Antworten als Text"></textarea>
+  <section class="band weiss"><div class="huelle">
+    <div class="stapel"><h2>Angebote vergleichen</h2><p>Die Wegleiter bieten Orientierung und Checklisten zum selbstständigen Arbeiten. Die persönliche Plattform verbindet die Aufgaben mit Ihrer individuellen Nachlassübersicht.</p></div>
+    <table class="tabelle stapelbar abstand" style="border:1px solid var(--linie)"><thead><tr><th>Leistung</th><th>Wegleiterpaket</th><th>Persönliche Plattform¹</th></tr></thead><tbody id="vergleich"></tbody></table>
+    <p class="klein leise" style="margin-top:14px">¹ Vorgesehener Funktionsumfang. Die Einbindung der vollständigen Wegleiter in die Plattform und die gemeinsame Organisation werden noch abschliessend definiert.</p>
+  </div></section>
+
+  <section class="band"><div class="huelle teilen schmal oben">
+    <div class="stapel"><h2>Häufige Fragen</h2><div class="reihe"><a class="btn haupt" href="#anmelden">Demo ausprobieren</a><a class="btn neben" href="#ratgeber">Wegleiter und Anleitungen entdecken</a></div></div>
+    <div class="fragen">
+      <details><summary>Sind alle drei Wegleiter im Preis enthalten?</summary><p>Ja. Für CHF 15 erhalten Sie im vorgesehenen Angebot das gesamte Wegleiterpaket inklusive Checklisten. Es handelt sich nicht um einen Preis pro Wegleiter.</p></details>
+      <details><summary>Benötige ich ein Konto für die Wegleiter?</summary><p>Nein. Die Wegleiter sind als eigenständiges Angebot zur selbstständigen Organisation vorgesehen. Eine persönliche Nachlassverwaltung ist dafür nicht erforderlich.</p></details>
+      <details><summary>Wie lange kann ich die Plattform nutzen?</summary><p>Bei einem Jahresabonnement können Sie die Plattform während der bezahlten Abonnementdauer nutzen. Alternativ ist eine altersabhängige Einmalzahlung vorgesehen. Die genaue Nutzungsdauer und die Bedingungen dieses Angebots werden noch festgelegt.</p></details>
+      <details><summary>Kann ich die Plattform gemeinsam mit meiner Familie nutzen?</summary><p>Ja. Das Familienabonnement für CHF 59 pro Jahr ist für zwei bis vier Personen vorgesehen.</p></details>
+      <details><summary>Kann ich Vermacht bereits ausprobieren?</summary><p>Ja, in unserer Demo können Sie ausgewählte Funktionen mit fiktiven Daten kennenlernen. Bitte hinterlegen Sie keine echten Nachlassinformationen.</p></details>
     </div>
   </div></section>
 </div>
 
+<!-- ==================== 1.7 ÜBER UNS ==================== -->
+<div class="ansicht" data-view="ueber-uns" hidden>
+  <section class="held"><div class="huelle teilen oben">
+    <div class="stapel" style="gap:22px"><h1>Was bleibt, ist Ihnen wichtig.</h1><p class="gross">Das Leben ist voller Erinnerungen, persönlicher Werte und wichtiger Entscheidungen. Doch was passiert mit all diesen Dingen, wenn wir uns eines Tages nicht mehr selbst darum kümmern können?</p></div>
+    <div class="stapel"><p>Wichtige Dokumente befinden sich in verschiedenen Ordnern, digitale Konten verteilen sich auf zahlreiche Anbieter und persönliche Wünsche bleiben oftmals unausgesprochen. Für Angehörige bedeutet dies häufig einen erheblichen organisatorischen Aufwand in einer ohnehin schwierigen Zeit.</p>
+      <p><b>Genau hier setzt Vermacht an.</b></p>
+      <p>Wir möchten die persönliche und digitale Nachlassorganisation einfacher, verständlicher und zugänglicher machen. Dazu verbinden wir wichtige Informationen, persönliche Wünsche, digitale Anleitungen und die Einbindung von Vertrauenspersonen auf einer zentralen Plattform.</p>
+      <p>Dabei sollen Sie selbst entscheiden können, welche Informationen Sie hinterlegen, mit wem Sie diese teilen und wann sie zugänglich werden.</p>
+      <p>Denn Vorsorge bedeutet für uns nicht nur, die eigenen Angelegenheiten zu regeln. Sie bedeutet auch, Verantwortung für die Menschen zu übernehmen, die uns wichtig sind.</p></div>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle teilen oben">
+    <div class="stapel"><h2>Unsere Geschichte</h2><p class="zitat">Warum ist es so kompliziert, den eigenen Nachlass zu organisieren, obwohl wir heute einen grossen Teil unseres Lebens digital verwalten?</p></div>
+    <div class="stapel"><p>Vermacht entstand aus dieser einfachen Frage. Im Rahmen unseres gemeinsamen Studiums an der Hochschule Luzern haben wir uns intensiv mit ihr auseinandergesetzt.</p>
+      <p>Gespräche mit Menschen unterschiedlicher Altersgruppen und Lebenssituationen haben uns gezeigt, dass es häufig nicht an Informationen mangelt, sondern an einer verständlichen und zentralen Übersicht.</p>
+      <p>Daraus entstand die Idee von Vermacht. Eine Plattform, die bestehende Informationen miteinander verbindet, Orientierung bietet und Menschen bei der persönlichen Nachlassorganisation begleitet.</p>
+      <p>Heute entwickeln wir diese Idee mit dem Ziel weiter, eine Lösung zu schaffen, die sich an den tatsächlichen Bedürfnissen der Menschen orientiert.</p></div>
+  </div></section>
+
+  <section class="band"><div class="huelle">
+    <div class="zwei">
+      <div class="karte"><h2>Unsere Vision</h2><p>Eine Zukunft, in der jeder Mensch seinen persönlichen und digitalen Nachlass selbstbestimmt organisieren kann und Angehörige in schwierigen Momenten nicht mit offenen Fragen allein gelassen werden.</p></div>
+      <div class="karte"><h2>Unsere Mission</h2><p>Wir machen Nachlassorganisation einfach, verständlich und zugänglich. Mit einer zentralen Plattform und praktischen Hilfestellungen möchten wir Menschen dabei unterstützen, rechtzeitig Klarheit zu schaffen und ihre Angehörigen nachhaltig zu entlasten.</p></div>
+    </div>
+    <h2 style="margin-top:72px">Unsere Werte</h2>
+    <div class="liste-funktionen abstand">
+      <div><span class="zeichen"><i data-i="compass"></i></span><h3>Selbstbestimmung</h3><p>Sie entscheiden, was mit Ihren Informationen geschieht und wer darauf zugreifen darf.</p></div>
+      <div><span class="zeichen"><i data-i="shield-check"></i></span><h3>Vertrauen</h3><p>Der verantwortungsvolle Umgang mit persönlichen und vertraulichen Informationen steht für uns an erster Stelle.</p></div>
+      <div><span class="zeichen"><i data-i="check"></i></span><h3>Einfachheit</h3><p>Nachlassorganisation soll für alle verständlich und ohne unnötige Hürden möglich sein.</p></div>
+      <div><span class="zeichen"><i data-i="hand-heart"></i></span><h3>Verantwortung</h3><p>Wir möchten Menschen dabei unterstützen, frühzeitig vorzusorgen und ihre Angehörigen zu entlasten.</p></div>
+      <div><span class="zeichen"><i data-i="eye"></i></span><h3>Transparenz</h3><p>Verständliche Prozesse, nachvollziehbare Entscheidungen und klare Bedingungen bilden die Grundlage unseres Angebots.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band weiss"><div class="huelle">
+    <div class="stapel"><h2>Die Menschen hinter Vermacht</h2><p>Uns verbindet die Überzeugung, dass Nachlassorganisation einfacher, persönlicher und zugänglicher werden sollte. Mit unterschiedlichen Erfahrungen, Interessen und Kompetenzen arbeiten wir gemeinsam daran, diese Idee Wirklichkeit werden zu lassen.</p></div>
+    <div class="team abstand">
+      <div><img src="img/team_elena.webp" alt="Porträt von Elena Carina Myburgh" width="720" height="900" loading="lazy"><h3>Elena Carina Myburgh</h3><p>Produktentwicklung<br>Marketing</p><a href="https://www.linkedin.com/in/elena-carina-myburgh/" target="_blank" rel="noopener" aria-label="LinkedIn-Profil von Elena Carina Myburgh">LinkedIn <i data-i="external-link"></i></a></div>
+      <div><img src="img/team_remo.webp" alt="Porträt von Remo Conti" width="720" height="900" loading="lazy"><h3>Remo Conti</h3><p>Produktentwicklung<br>Finanzen &amp; Accounting</p><a href="https://www.linkedin.com/in/remo-conti/" target="_blank" rel="noopener" aria-label="LinkedIn-Profil von Remo Conti">LinkedIn <i data-i="external-link"></i></a></div>
+      <div><img src="img/team_louis.webp" alt="Porträt von Louis Muff" width="720" height="900" loading="lazy"><h3>Louis Muff</h3><p>Produktentwicklung<br>Webentwicklung</p><a href="https://www.linkedin.com/in/louismuff/" target="_blank" rel="noopener" aria-label="LinkedIn-Profil von Louis Muff">LinkedIn <i data-i="external-link"></i></a></div>
+    </div>
+  </div></section>
+
+  <section class="band salbei" id="ueber-uns-kontakt"><div class="huelle teilen"><h2>Kontakt</h2><div class="stapel"><p>Haben Sie Fragen, Anregungen oder möchten Sie mehr über Vermacht erfahren? Wir freuen uns auf Ihre Nachricht.</p><button class="btn haupt" type="button" data-act="kontakt">Kontakt aufnehmen</button></div></div></section>
+  <section class="band petrol"><div class="huelle stapel"><h2>Heute Klarheit schaffen. Morgen Angehörige entlasten.</h2><p>Entdecken Sie, wie Vermacht Sie bei Ihrer persönlichen Nachlassorganisation unterstützen kann.</p><a class="btn haupt" href="#funktionen">Vermacht kennenlernen</a></div></section>
+</div>
+
+<!-- ==================== 1.8 ANMELDEN ==================== -->
+<div class="ansicht" data-view="anmelden" hidden>
+  <section class="band salbei"><div class="huelle">
+    <div class="anmeldekarte stapel">
+      <span class="marke"><svg aria-hidden="true"><use href="#logo"/></svg>Vermacht</span>
+      <h1 style="font-size:2.1rem">Willkommen bei Vermacht.</h1>
+      <p>Entdecken Sie, wie Sie Ihre Vorsorge und Ihren digitalen Nachlass an einem Ort organisieren können. Mit unserem Demokonto erhalten Sie einen Einblick in die persönliche Plattform und können ausgewählte Funktionen direkt ausprobieren.</p>
+      <button class="btn haupt" type="button" data-act="login" style="width:100%">Demo direkt ausprobieren</button>
+      <p class="klein leise">Ohne Eingabe von Zugangsdaten direkt zur persönlichen Übersicht.</p>
+      <div class="oder">oder</div>
+      <form class="stapel" id="loginform" style="width:100%">
+        <h2 style="font-size:1.3rem">Mit dem Demokonto anmelden</h2>
+        <p class="klein">Lernen Sie Vermacht aus Sicht einer Person kennen, die bereits einen Teil ihrer Vorsorge organisiert hat. Beispielprofil: <b>Marcel Mustermann</b>.</p>
+        <div class="feld"><label for="lmail">E-Mail-Adresse</label><input id="lmail" type="text" value="demo@vermacht.example" readonly></div>
+        <div class="feld"><label for="lpw">Demopasswort</label><input id="lpw" type="text" value="VermachtDemo15" readonly></div>
+        <button class="btn neben" type="submit" style="width:100%">Anmelden mit Demokonto</button>
+      </form>
+      <p class="klein leise">Dies ist ein Prototyp mit ausschliesslich fiktiven Daten. Die Anmeldung dient der Demonstration und ist kein echter geschützter Zugang. Bitte geben Sie keine persönlichen Informationen, echten Passwörter oder Nachlassdokumente ein.</p>
+    </div>
+    <div class="anmeldekarte stapel" style="margin-top:24px;box-shadow:none;background:transparent"><p>Sie möchten sich zunächst informieren? Unsere Wegleiter und die kostenlose Beispielanleitung stehen Ihnen unabhängig vom persönlichen Plattformbereich zur Verfügung.</p><div class="reihe"><a href="#ratgeber">Wegleiter entdecken</a><a href="#start">Zur Startseite</a></div></div>
+  </div></section>
+</div>
+
+<!-- ==================== FRAGEBOGEN FÜR NUTZERTESTS ==================== -->
+<div class="ansicht" data-view="feedback" hidden>
+  <section class="held klein-held"><div class="huelle stapel"><h1>Wie hat Ihnen der Prototyp gefallen?</h1><p class="gross">Ihre Antworten helfen uns, das Konzept zu verbessern. Sie sind anonym und bleiben nur in diesem Browser gespeichert.</p></div></section>
+  <section class="band"><div class="huelle" id="fragebogen" style="max-width:860px"></div></section>
+</div>
 </main>
 
-<footer><div class="wrap row" style="justify-content:space-between">
-  <span>Vermacht · Prototyp eines digitalen Nachlassplaners · Gruppenarbeit Modul Entrepreneurship, Hochschule Luzern, HS26</span>
-  <span>Fiktives Unternehmen, keine echte Dienstleistung.</span>
+<footer class="fuss"><div class="huelle stapel voll" style="gap:24px">
+  <div class="reihe zwischen"><a class="marke" href="#start"><svg aria-hidden="true"><use href="#logo"/></svg>Vermacht</a>
+    <nav aria-label="Fusszeile"><a href="#funktionen">Funktionen</a><a href="#angehoerige">Für Angehörige</a><a href="#ratgeber">Ratgeber &amp; Hilfe</a><a href="#sicherheit">Sicherheit</a><a href="#preise">Preise</a><a href="#ueber-uns-kontakt">Kontakt</a><a href="#feedback">Feedback zum Prototyp</a></nav></div>
+  <p class="klein">Gruppenarbeit im Modul Entrepreneurship, Hochschule Luzern, HS26. Fiktives Unternehmen, keine echte Dienstleistung. Die Inhalte ersetzen keine rechtliche oder medizinische Beratung.</p>
 </div></footer>
+</div>
 
-<div class="toast" id="toast" role="status" hidden></div>
+<!-- ============================================================
+     PERSÖNLICHER BEREICH (2.1 bis 2.10), Inhalt: js/plattform.js
+     ============================================================ -->
+<div id="app" hidden></div>
 
-<script>
-(function () {
-  "use strict";
-  var KEY = "vermacht-proto-v1", FBKEY = "vermacht-feedback-v1";
+<dialog id="dialog" aria-labelledby="dtitel"><form method="dialog" id="dform" novalidate></form></dialog>
+<div class="meldung" id="meldung" role="status" hidden></div>
 
-  function sample() {
-    return {
-      owner: "Martin Keller",
-      reminder: 6,
-      lastReview: "2026-07-02",
-      persons: [
-        { id: "p1", name: "Sandra Keller", relation: "Ehefrau", email: "sandra@beispiel.ch", rights: { konten: true, dokumente: true, fotos: true, nachrichten: true }, verifier: true },
-        { id: "p2", name: "Lea Keller", relation: "Tochter", email: "lea@beispiel.ch", rights: { konten: false, dokumente: true, fotos: true, nachrichten: true }, verifier: true },
-        { id: "p3", name: "Thomas Brunner", relation: "Bruder", email: "thomas@beispiel.ch", rights: { konten: false, dokumente: false, fotos: true, nachrichten: true }, verifier: false }
-      ],
-      accounts: [
-        { id: "a1", name: "Google-Konto (Gmail, Fotos)", cat: "E-Mail & Cloud", action: "uebergeben", to: "p1", note: "Fotos ab 2008 an Lea weitergeben" },
-        { id: "a2", name: "E-Banking Luzerner Kantonalbank", cat: "Finanzen", action: "uebergeben", to: "p1", note: "Vollmacht ist bei der Bank hinterlegt" },
-        { id: "a3", name: "Facebook", cat: "Soziale Medien", action: "gedenken", to: "", note: "" },
-        { id: "a4", name: "Instagram", cat: "Soziale Medien", action: "gedenken", to: "", note: "" },
-        { id: "a5", name: "Netflix", cat: "Abos", action: "loeschen", to: "", note: "Abo kündigen" },
-        { id: "a6", name: "Spotify Family", cat: "Abos", action: "uebergeben", to: "p2", note: "Lea übernimmt das Familienabo" },
-        { id: "a7", name: "Krypto-Wallet (Ledger)", cat: "Finanzen", action: "", to: "", note: "" }
-      ],
-      docs: [
-        { id: "d1", name: "Testament (Kopie)", status: "hinterlegt", visible: ["p1", "p2"] },
-        { id: "d2", name: "Patientenverfügung", status: "hinterlegt", visible: ["p1"] },
-        { id: "d3", name: "Vorsorgeauftrag", status: "fehlt", visible: [] },
-        { id: "d4", name: "Bestattungswünsche", status: "hinterlegt", visible: ["p1", "p2", "p3"] },
-        { id: "d5", name: "Versicherungspolicen", status: "fehlt", visible: [] }
-      ],
-      wishes: "Erdbestattung im Familiengrab in Kriens. Keine grosse Abdankung, dafür ein Apéro mit Freunden.",
-      messages: [
-        { to: "p2", text: "Liebe Lea, im Ordner «Ferien» findest du alle Fotos von unseren Reisen. Ich bin stolz auf dich." }
-      ],
-      emergency: 0
-    };
-  }
-
-  var S;
-  function load() {
-    try { var raw = localStorage.getItem(KEY); S = raw ? JSON.parse(raw) : sample(); } catch (e) { S = sample(); }
-  }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-  load();
-
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function uid(p) { return p + Math.random().toString(36).slice(2, 8); }
-  function $(s, r) { return (r || document).querySelector(s); }
-  function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function person(id) { return S.persons.filter(function (p) { return p.id === id; })[0]; }
-  function first(name) { return String(name || "").split(" ")[0]; }
-  var toastT;
-  function toast(t) { var el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2400); }
-
-  var ACTIONS = { loeschen: "Löschen", uebergeben: "Übergeben", gedenken: "Gedenkzustand" };
-  var ACT_PILL = { loeschen: "p-warn", uebergeben: "p-acc", gedenken: "p-brass" };
-  var RIGHTS = { konten: "Konten & Zugangsdaten", dokumente: "Dokumente", fotos: "Fotos & Erinnerungen", nachrichten: "Persönliche Nachrichten" };
-
-  function progress() {
-    var checks = [
-      { t: "Mindestens 5 Konten erfasst", ok: S.accounts.length >= 5, go: "tresor" },
-      { t: "Für jedes Konto entschieden, was passieren soll", ok: S.accounts.length > 0 && S.accounts.every(function (a) { return a.action; }), go: "tresor" },
-      { t: "Wichtige Dokumente hinterlegt", ok: S.docs.length > 0 && S.docs.every(function (d) { return d.status === "hinterlegt"; }), go: "dokumente" },
-      { t: "Bestattungswünsche festgehalten", ok: !!(S.wishes && S.wishes.trim()), go: "dokumente" },
-      { t: "Mindestens eine Vertrauensperson bestimmt", ok: S.persons.length >= 1, go: "personen" },
-      { t: "Zwei Personen können den Todesfall bestätigen", ok: S.persons.filter(function (p) { return p.verifier; }).length >= 2, go: "personen" },
-      { t: "Erinnerung zur Aktualisierung eingerichtet", ok: !!S.reminder, go: "assistent" }
-    ];
-    var done = checks.filter(function (c) { return c.ok; }).length;
-    return { checks: checks, pct: Math.round(done / checks.length * 100) };
-  }
-  function nextReminder() {
-    var d = new Date(S.lastReview + "T12:00:00"); d.setMonth(d.getMonth() + (S.reminder || 6));
-    return d.toLocaleDateString("de-CH", { day: "numeric", month: "long", year: "numeric" });
-  }
-
-  /* ---------- Views ---------- */
-  function vOverview() {
-    var p = progress();
-    var open = S.accounts.filter(function (a) { return !a.action; }).length;
-    return '<div class="pane-head"><div><span class="eyebrow">Übersicht</span><h2>Guten Tag, ' + esc(first(S.owner)) + '</h2><p class="muted">Deine Vorsorge ist zu ' + p.pct + '% vollständig. Nächste Erinnerung zur Überprüfung: ' + nextReminder() + '.</p></div><a class="btn btn-primary" href="#assistent">Assistent fortsetzen</a></div>' +
-      '<div class="progress" aria-label="Fortschritt"><span style="width:' + p.pct + '%"></span></div>' +
-      '<div class="stat-row">' +
-        '<div class="stat"><span class="muted">Konten</span><b>' + S.accounts.length + '</b><span class="muted" style="font-size:.85rem">' + (open ? open + " ohne Entscheid" : "alle entschieden") + '</span></div>' +
-        '<div class="stat"><span class="muted">Dokumente</span><b>' + S.docs.filter(function (d) { return d.status === "hinterlegt"; }).length + '/' + S.docs.length + '</b><span class="muted" style="font-size:.85rem">hinterlegt</span></div>' +
-        '<div class="stat"><span class="muted">Vertrauenspersonen</span><b>' + S.persons.length + '</b><span class="muted" style="font-size:.85rem">' + S.persons.filter(function (p) { return p.verifier; }).length + ' mit Bestätigungsrecht</span></div>' +
-        '<div class="stat"><span class="muted">Nachrichten</span><b>' + S.messages.length + '</b><span class="muted" style="font-size:.85rem">an Angehörige</span></div>' +
-      '</div>' +
-      '<div class="panel"><h3 style="margin-bottom:8px">Deine Checkliste</h3><div class="todo">' +
-        p.checks.map(function (c) { return '<div><span class="dot ' + (c.ok ? "done" : "") + '" aria-hidden="true">' + (c.ok ? "✓" : "") + '</span><span>' + esc(c.t) + '</span>' + (c.ok ? '<span class="pill p-ok">erledigt</span>' : '<a class="btn btn-ghost btn-sm" href="#' + c.go + '">Erledigen</a>') + '</div>'; }).join("") +
-      '</div></div>' +
-      '<div class="hint"><b>Sicherheit:</b> Inhalte werden Ende-zu-Ende verschlüsselt und ausschliesslich in Rechenzentren in der Schweiz gespeichert. Zu Lebzeiten hat niemand ausser dir Zugriff. <span class="muted">(Im Prototyp werden die Beispieldaten nur lokal in deinem Browser gespeichert.)</span></div>';
-  }
-
-  function personOptions(sel) {
-    return '<option value="">an wen?</option>' + S.persons.map(function (p) { return '<option value="' + p.id + '"' + (p.id === sel ? " selected" : "") + '>' + esc(p.name) + '</option>'; }).join("");
-  }
-  function vAccounts() {
-    return '<div class="pane-head"><div><span class="eyebrow">Digitaler Tresor</span><h2>Konten &amp; Zugangsdaten</h2><p class="muted">Lege für jedes Konto fest, was im Todesfall damit geschehen soll.</p></div></div>' +
-      '<div class="panel"><div class="list">' +
-      (S.accounts.length ? S.accounts.map(function (a) {
-        var who = a.action === "uebergeben" && a.to && person(a.to) ? " an " + esc(person(a.to).name) : "";
-        return '<div class="item" data-id="' + a.id + '"><div><div class="cat">' + esc(a.cat) + '</div><div class="title">' + esc(a.name) + '</div>' +
-          '<div class="sub">' + (a.action ? '<span class="pill ' + ACT_PILL[a.action] + '">' + ACTIONS[a.action] + '</span> ' + who : '<span class="pill p-danger">Noch kein Entscheid</span>') + (a.note ? ' · ' + esc(a.note) : '') + '</div>' +
-          '<div class="sub mono" style="margin-top:4px">Zugangsdaten: ●●●●●●●● (verschlüsselt)</div></div>' +
-          '<div class="ctrl"><select data-act aria-label="Was soll mit ' + esc(a.name) + ' geschehen?"><option value="">Entscheid wählen</option>' +
-            Object.keys(ACTIONS).map(function (k) { return '<option value="' + k + '"' + (a.action === k ? " selected" : "") + '>' + ACTIONS[k] + '</option>'; }).join("") + '</select>' +
-          (a.action === "uebergeben" ? '<select data-to aria-label="Übergeben an">' + personOptions(a.to) + '</select>' : '') +
-          '<button class="btn btn-danger btn-sm" data-del type="button">Entfernen</button></div></div>';
-      }).join("") : '<p class="muted">Noch keine Konten erfasst.</p>') +
-      '</div></div>' +
-      '<form class="addbox" id="addAcc"><h3>Konto hinzufügen</h3><div class="grid-2">' +
-        '<div class="field"><label for="accName">Dienst / Konto</label><input id="accName" type="text" placeholder="z. B. PayPal, iCloud, LinkedIn" required></div>' +
-        '<div class="field"><label for="accCat">Kategorie</label><select id="accCat"><option>E-Mail &amp; Cloud</option><option>Finanzen</option><option>Soziale Medien</option><option>Abos</option><option>Einkaufen</option><option>Sonstiges</option></select></div>' +
-        '<div class="field"><label for="accNote">Hinweis für Angehörige (optional)</label><input id="accNote" type="text" placeholder="z. B. Fotos sichern, dann löschen"></div>' +
-      '</div><div><button class="btn btn-primary" type="submit">Hinzufügen</button></div></form>';
-  }
-
-  function vDocs() {
-    return '<div class="pane-head"><div><span class="eyebrow">Persönliche Unterlagen</span><h2>Dokumente &amp; Wünsche</h2><p class="muted">Hinterlege Kopien wichtiger Dokumente und bestimme, wer sie sehen darf.</p></div></div>' +
-      '<div class="panel"><div class="list">' + S.docs.map(function (d) {
-        return '<div class="item" data-id="' + d.id + '"><div><div class="title">' + esc(d.name) + '</div><div class="sub">' +
-          (d.status === "hinterlegt" ? '<span class="pill p-ok">Hinterlegt</span> sichtbar für: ' + (d.visible.length ? d.visible.map(function (id) { var p = person(id); return p ? esc(first(p.name)) : ""; }).filter(Boolean).join(", ") : "niemanden") : '<span class="pill p-warn">Fehlt noch</span>') +
-          '</div>' + (d.status === "hinterlegt" ? '<div class="rights">' + S.persons.map(function (p) { return '<label class="check"><input type="checkbox" data-vis="' + p.id + '"' + (d.visible.indexOf(p.id) > -1 ? " checked" : "") + '> ' + esc(first(p.name)) + '</label>'; }).join("") + '</div>' : '') +
-          '</div><div class="ctrl">' + (d.status === "hinterlegt" ? '<button class="btn btn-ghost btn-sm" data-toggle type="button">Entfernen</button>' : '<button class="btn btn-primary btn-sm" data-toggle type="button">Datei hochladen (Demo)</button>') + '</div></div>';
-      }).join("") + '</div></div>' +
-      '<div class="panel" style="display:grid;gap:12px"><label for="wishes" style="margin:0"><h3>Bestattungswünsche</h3></label><textarea id="wishes">' + esc(S.wishes) + '</textarea><div><button class="btn btn-primary btn-sm" id="saveWishes" type="button">Wünsche speichern</button></div></div>' +
-      '<div class="panel" style="display:grid;gap:14px"><h3>Persönliche Nachrichten</h3><p class="muted">Diese Nachrichten erhalten die Empfänger erst nach der Freigabe.</p>' +
-        S.messages.map(function (m, i) { var p = person(m.to); return '<div class="item"><div><div class="cat">an ' + esc(p ? p.name : "unbekannt") + '</div><p class="msg">' + esc(m.text) + '</p></div><div class="ctrl"><button class="btn btn-danger btn-sm" data-delmsg="' + i + '" type="button">Entfernen</button></div></div>'; }).join("") +
-        '<form id="addMsg" class="addbox"><div class="grid-2"><div class="field"><label for="msgTo">Empfänger</label><select id="msgTo">' + S.persons.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join("") + '</select></div></div><div class="field"><label for="msgText">Nachricht</label><textarea id="msgText" placeholder="Was möchtest du dieser Person sagen?"></textarea></div><div><button class="btn btn-primary btn-sm" type="submit">Nachricht hinterlegen</button></div></form></div>';
-  }
-
-  function vPersons() {
-    return '<div class="pane-head"><div><span class="eyebrow">Zugriffsrechte</span><h2>Vertrauenspersonen</h2><p class="muted">Bestimme, wer im Todesfall welche Bereiche sieht. Mindestens zwei Personen sollten den Todesfall bestätigen können.</p></div></div>' +
-      '<div class="panel">' + S.persons.map(function (p) {
-        return '<div class="person" data-id="' + p.id + '"><div class="avatar" aria-hidden="true">' + esc(p.name.split(" ").map(function (x) { return x[0]; }).join("").slice(0, 2)) + '</div>' +
-          '<div><div class="title" style="font-weight:600">' + esc(p.name) + ' <span class="muted" style="font-weight:400">· ' + esc(p.relation) + '</span></div><div class="sub muted mono" style="font-size:.8rem">' + esc(p.email) + '</div>' +
-          '<div class="rights">' + Object.keys(RIGHTS).map(function (k) { return '<label class="check"><input type="checkbox" data-right="' + k + '"' + (p.rights[k] ? " checked" : "") + '> ' + RIGHTS[k] + '</label>'; }).join("") + '</div>' +
-          '<div class="rights"><label class="check"><input type="checkbox" data-verifier' + (p.verifier ? " checked" : "") + '> <span>Darf den Todesfall melden und bestätigen</span></label></div></div>' +
-          '<div class="ctrl"><button class="btn btn-danger btn-sm" data-delp type="button">Entfernen</button></div></div>';
-      }).join("") + '</div>' +
-      '<form class="addbox" id="addPer"><h3>Person hinzufügen</h3><div class="grid-2">' +
-        '<div class="field"><label for="perName">Name</label><input id="perName" type="text" placeholder="Vorname Nachname" required></div>' +
-        '<div class="field"><label for="perRel">Beziehung</label><input id="perRel" type="text" placeholder="z. B. Sohn, Freundin, Notar"></div>' +
-        '<div class="field"><label for="perMail">E-Mail</label><input id="perMail" type="email" placeholder="name@beispiel.ch"></div>' +
-      '</div><div><button class="btn btn-primary" type="submit">Hinzufügen</button></div></form>';
-  }
-
-  /* Wizard */
-  var W = { step: 0, picks: [] };
-  var SERVICES = [["Google / Gmail", "E-Mail & Cloud"], ["Apple iCloud", "E-Mail & Cloud"], ["Microsoft / Outlook", "E-Mail & Cloud"], ["E-Banking", "Finanzen"], ["TWINT", "Finanzen"], ["PayPal", "Finanzen"], ["Krypto-Wallet", "Finanzen"], ["Facebook", "Soziale Medien"], ["Instagram", "Soziale Medien"], ["LinkedIn", "Soziale Medien"], ["WhatsApp", "Soziale Medien"], ["Netflix", "Abos"], ["Spotify", "Abos"], ["Digitec Galaxus", "Einkaufen"], ["Swisscom / Handyvertrag", "Abos"]];
-  var WSTEPS = ["Konten", "Entscheide", "Dokumente", "Personen", "Erinnerung"];
-  function vWizard() {
-    var head = '<div class="pane-head"><div><span class="eyebrow">Geführter Assistent · Schritt ' + (W.step + 1) + ' von 5</span><h2>' + ["Welche Konten nutzt du?", "Was soll mit jedem Konto geschehen?", "Welche Dokumente hast du schon?", "Wer soll im Ernstfall Zugang erhalten?", "Wie oft sollen wir dich erinnern?"][W.step] + '</h2></div></div>' +
-      '<div class="wiz-steps">' + WSTEPS.map(function (s, i) { return '<span class="' + (i === W.step ? "on" : i < W.step ? "done" : "") + '">' + (i + 1) + '. ' + s + '</span>'; }).join("") + '</div>';
-    var body = "";
-    if (W.step === 0) {
-      var have = S.accounts.map(function (a) { return a.name.toLowerCase(); });
-      body = '<div class="panel" style="display:grid;gap:16px"><p class="muted">Tippe alle Dienste an, die du nutzt. Du musst jetzt noch keine Passwörter eingeben.</p><div class="chips">' +
-        SERVICES.map(function (s, i) { var exists = have.some(function (h) { return h.indexOf(s[0].split(" ")[0].toLowerCase()) > -1; }); return '<button type="button" class="chip" data-pick="' + i + '" aria-pressed="' + (W.picks.indexOf(i) > -1 || exists) + '"' + (exists ? " disabled title=\"bereits erfasst\"" : "") + '>' + esc(s[0]) + (exists ? " ✓" : "") + '</button>'; }).join("") +
-        '</div><div class="hint">Tipp: Denke auch an Abos, die monatlich Geld kosten. Sie laufen nach einem Todesfall oft monatelang weiter.</div></div>';
-    } else if (W.step === 1) {
-      var open = S.accounts.filter(function (a) { return !a.action; });
-      body = '<div class="panel"><div class="list">' + (open.length ? open.map(function (a) {
-        return '<div class="item" data-id="' + a.id + '"><div><div class="cat">' + esc(a.cat) + '</div><div class="title">' + esc(a.name) + '</div></div><div class="ctrl">' +
-          Object.keys(ACTIONS).map(function (k) { return '<button type="button" class="chip" data-wact="' + k + '">' + ACTIONS[k] + '</button>'; }).join("") + '</div></div>';
-      }).join("") : '<p class="muted">Für alle Konten ist entschieden. Weiter zum nächsten Schritt.</p>') + '</div></div>' +
-      '<div class="hint"><b>Löschen:</b> Konto wird geschlossen, Abos gekündigt. <b>Übergeben:</b> eine Vertrauensperson erhält die Zugangsdaten. <b>Gedenkzustand:</b> Profil bleibt als Erinnerung bestehen (z. B. Facebook, Instagram).</div>';
-    } else if (W.step === 2) {
-      body = '<div class="panel"><div class="list">' + S.docs.map(function (d) {
-        return '<div class="item" data-id="' + d.id + '"><div><div class="title">' + esc(d.name) + '</div></div><div class="ctrl">' +
-          (d.status === "hinterlegt" ? '<span class="pill p-ok">Hinterlegt</span>' : '<button class="btn btn-primary btn-sm" data-wdoc type="button">Datei hochladen (Demo)</button><span class="pill p-warn">fehlt</span>') + '</div></div>';
-      }).join("") + '</div></div><div class="hint">Das Original deines Testaments gehört weiterhin zum Notariat oder zur amtlichen Hinterlegungsstelle. In Vermacht hinterlegst du eine Kopie und den Hinweis, wo das Original liegt.</div>';
-    } else if (W.step === 3) {
-      body = '<div class="panel">' + S.persons.map(function (p) { return '<div class="person"><div class="avatar" aria-hidden="true">' + esc(p.name[0]) + '</div><div><b>' + esc(p.name) + '</b> <span class="muted">· ' + esc(p.relation) + '</span><div class="muted" style="font-size:.88rem">' + Object.keys(RIGHTS).filter(function (k) { return p.rights[k]; }).map(function (k) { return RIGHTS[k]; }).join(", ") + '</div></div></div>'; }).join("") + '</div>' +
-        '<form class="addbox" id="wAddPer"><div class="grid-2"><div class="field"><label for="wPerName">Name</label><input id="wPerName" type="text" placeholder="Vorname Nachname"></div><div class="field"><label for="wPerRel">Beziehung</label><input id="wPerRel" type="text" placeholder="z. B. Sohn"></div></div><div><button class="btn btn-ghost btn-sm" type="submit">Person hinzufügen</button> <a href="#personen" class="btn btn-ghost btn-sm">Rechte im Detail festlegen</a></div></form>';
-    } else {
-      body = '<div class="panel" style="display:grid;gap:16px"><p class="muted">Einmal erfasste Angaben veralten schnell. Wir erinnern dich per E-Mail, deine Angaben kurz zu prüfen.</p><div class="chips">' +
-        [3, 6, 12].map(function (m) { return '<button type="button" class="chip" data-rem="' + m + '" aria-pressed="' + (S.reminder === m) + '">alle ' + m + ' Monate</button>'; }).join("") +
-        '</div><p>Nächste Erinnerung: <b>' + nextReminder() + '</b></p></div>';
-    }
-    var nav = '<div class="row" style="justify-content:space-between"><button class="btn btn-ghost" data-wback type="button"' + (W.step === 0 ? " disabled" : "") + '>Zurück</button><button class="btn btn-primary" data-wnext type="button">' + (W.step === 4 ? "Fertig, zur Übersicht" : "Weiter") + '</button></div>';
-    return head + body + nav;
-  }
-
-  /* Emergency */
-  var EM = [
-    ["Meldung", "Eine Vertrauensperson (z. B. Sandra) meldet den Todesfall in Vermacht."],
-    ["Nachweis", "Upload der Todesurkunde bzw. Bestätigung des Zivilstandsamts. Vermacht prüft das Dokument."],
-    ["Zweite Bestätigung", "Eine zweite berechtigte Person (z. B. Lea) bestätigt die Meldung unabhängig."],
-    ["Wartefrist 14 Tage", "Der Kontoinhaber wird per E-Mail und SMS benachrichtigt und kann widersprechen. So wird Missbrauch zu Lebzeiten verhindert."],
-    ["Freigabe", "Jede Vertrauensperson erhält Zugang zu genau den Bereichen, die für sie freigegeben sind."]
-  ];
-  function vEmergency() {
-    var s = S.emergency || 0;
-    return '<div class="pane-head"><div><span class="eyebrow">Mehrstufige Verifikation</span><h2>Ablauf im Ernstfall</h2><p class="muted">So stellt Vermacht sicher, dass Inhalte nur nach einem bestätigten Todesfall freigegeben werden.</p></div></div>' +
-      '<div class="panel"><div class="timeline">' + EM.map(function (e, i) {
-        return '<div class="tl ' + (i < s ? "done" : i === s ? "cur" : "") + '"><div class="mk"><i>' + (i < s ? "✓" : i + 1) + '</i><b></b></div><div class="tx"><b>' + e[0] + '</b><span class="muted">' + e[1] + '</span></div></div>';
-      }).join("") + '</div>' +
-      '<div class="row">' + (s < EM.length ? '<button class="btn btn-primary" id="emNext" type="button">Simulation: ' + EM[s][0] + ' durchführen</button>' : '<span class="pill p-ok">Freigabe erteilt (Simulation)</span><a class="btn btn-primary" href="#angehoerige">Ansicht der Angehörigen öffnen</a>') +
-      (s > 0 ? '<button class="btn btn-ghost" id="emReset" type="button">Simulation zurücksetzen</button>' : '') + '</div></div>';
-  }
-
-  /* Relatives view */
-  var relId = "p1";
-  function vRelatives() {
-    var released = (S.emergency || 0) >= EM.length;
-    if (!person(relId) && S.persons[0]) relId = S.persons[0].id;
-    var p = person(relId);
-    var sel = '<div class="field" style="max-width:320px"><label for="relSel">Ansicht als</label><select id="relSel">' + S.persons.map(function (x) { return '<option value="' + x.id + '"' + (x.id === relId ? " selected" : "") + '>' + esc(x.name) + ' (' + esc(x.relation) + ')</option>'; }).join("") + '</select></div>';
-    var head = '<div class="pane-head"><div><span class="eyebrow">Simulation</span><h2>Was Angehörige im Ernstfall sehen</h2><p class="muted">Jede Vertrauensperson sieht nur die Bereiche, die ' + esc(first(S.owner)) + ' für sie freigegeben hat.</p></div>' + sel + '</div>';
-    if (!p) return head + '<p class="muted">Es sind keine Vertrauenspersonen erfasst.</p>';
-    if (!released) {
-      return head + '<div class="release"><h3>Noch keine Freigabe</h3><p class="muted">Solange der Todesfall nicht mehrstufig bestätigt ist, sieht ' + esc(first(p.name)) + ' nur, dass sie als Vertrauensperson eingetragen ist, aber keine Inhalte.</p><div><a class="btn btn-primary" href="#ernstfall">Ablauf im Ernstfall simulieren</a></div></div>';
-    }
-    var acc = p.rights.konten ? S.accounts.filter(function (a) { return a.action !== "uebergeben" || a.to === p.id; }) : S.accounts.filter(function (a) { return a.action === "uebergeben" && a.to === p.id; });
-    var docs = p.rights.dokumente ? S.docs.filter(function (d) { return d.status === "hinterlegt" && d.visible.indexOf(p.id) > -1; }) : [];
-    var msgs = p.rights.nachrichten ? S.messages.filter(function (m) { return m.to === p.id; }) : [];
-    return head + '<div class="release">' +
-      '<div><span class="pill p-brass">Freigegeben für ' + esc(p.name) + '</span></div>' +
-      '<p>Liebe/r ' + esc(first(p.name)) + ', ' + esc(S.owner) + ' hat dir hier Informationen und Aufgaben hinterlassen. Du musst nicht alles sofort erledigen.</p>' +
-      '<div><h3 style="margin-bottom:6px">Konten und was zu tun ist (' + acc.length + ')</h3>' + (acc.length ? '<div class="list">' + acc.map(function (a) {
-        var todo = a.action === "loeschen" ? "Konto schliessen bzw. Abo kündigen." : a.action === "gedenken" ? "Profil in den Gedenkzustand versetzen." : a.action === "uebergeben" ? (a.to === p.id ? "Wird an dich übergeben. Zugangsdaten unten." : "Wird an " + esc(person(a.to) ? first(person(a.to).name) : "eine andere Person") + " übergeben.") : "Kein Entscheid hinterlegt.";
-        return '<div class="item"><div><div class="title">' + esc(a.name) + '</div><div class="sub">' + todo + (a.note ? " Hinweis: " + esc(a.note) : "") + '</div>' + (a.action === "uebergeben" && a.to === p.id ? '<div class="sub mono" style="margin-top:4px">Benutzer: m.keller@… · Passwort: ●●●●●●●● (anzeigen)</div>' : '') + '</div><div class="ctrl">' + (a.action ? '<span class="pill ' + ACT_PILL[a.action] + '">' + ACTIONS[a.action] + '</span>' : '') + '</div></div>';
-      }).join("") + '</div>' : '<p class="muted">Für dich sind keine Konten freigegeben.</p>') + '</div>' +
-      '<div><h3 style="margin-bottom:6px">Dokumente (' + docs.length + ')</h3>' + (docs.length ? docs.map(function (d) { return '<div class="vline"><div>' + esc(d.name) + '</div><span class="pill p-ok">ansehen</span></div>'; }).join("") : '<p class="muted">Für dich sind keine Dokumente freigegeben.</p>') + '</div>' +
-      ((p.rights.dokumente || p.rights.nachrichten) && S.wishes ? '<div><h3 style="margin-bottom:6px">Bestattungswünsche</h3><p>' + esc(S.wishes) + '</p></div>' : '') +
-      (p.rights.fotos ? '<div><h3 style="margin-bottom:6px">Fotos &amp; Erinnerungen</h3><p class="muted">Album «Familie» und «Ferien» (Demo, keine echten Fotos).</p></div>' : '') +
-      (msgs.length ? '<div><h3 style="margin-bottom:6px">Persönliche Nachricht für dich</h3>' + msgs.map(function (m) { return '<p class="msg">' + esc(m.text) + '</p>'; }).join("") + '</div>' : '') +
-      '</div>';
-  }
-
-  /* ---------- Router ---------- */
-  var APPVIEWS = { app: vOverview, tresor: vAccounts, dokumente: vDocs, personen: vPersons, assistent: vWizard, ernstfall: vEmergency };
-  function route() {
-    var h = (location.hash || "#start").slice(1) || "start";
-    var top = APPVIEWS[h] ? "app" : (["start", "angehoerige", "feedback"].indexOf(h) > -1 ? h : "start");
-    $all("[data-view]").forEach(function (v) { v.hidden = v.getAttribute("data-view") !== top; });
-    $all("[data-nav]").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-nav") === top); });
-    if (top === "app") {
-      $all("[data-sub]").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-sub") === h); });
-      $("#pane").innerHTML = APPVIEWS[h]();
-    }
-    if (top === "angehoerige") $("#relPane").innerHTML = vRelatives();
-    if (top === "feedback") renderFb();
-    if (top === "start") { var p = progress().pct; $("#heroPct").textContent = p; $("#heroBar").style.width = p + "%"; }
-    $("#cAcc").textContent = S.accounts.length; $("#cDoc").textContent = S.docs.length; $("#cPer").textContent = S.persons.length;
-  }
-  function rerender() { save(); route(); }
-  window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
-
-  /* ---------- Events (delegated) ---------- */
-  document.addEventListener("change", function (e) {
-    var t = e.target, it = t.closest("[data-id]");
-    if (t.matches("[data-act]") && it) { var a = S.accounts.filter(function (x) { return x.id === it.dataset.id; })[0]; a.action = t.value; if (a.action !== "uebergeben") a.to = ""; rerender(); toast("Entscheid gespeichert"); }
-    else if (t.matches("[data-to]") && it) { S.accounts.filter(function (x) { return x.id === it.dataset.id; })[0].to = t.value; rerender(); toast("Empfänger gespeichert"); }
-    else if (t.matches("[data-vis]") && it) { var d = S.docs.filter(function (x) { return x.id === it.dataset.id; })[0]; var pid = t.getAttribute("data-vis"); d.visible = d.visible.filter(function (v) { return v !== pid; }); if (t.checked) d.visible.push(pid); rerender(); }
-    else if (t.matches("[data-right]") && it) { person(it.dataset.id).rights[t.getAttribute("data-right")] = t.checked; save(); toast("Rechte aktualisiert"); }
-    else if (t.matches("[data-verifier]") && it) { person(it.dataset.id).verifier = t.checked; save(); toast("Rechte aktualisiert"); }
-    else if (t.id === "relSel") { relId = t.value; route(); }
-  });
-
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest("button"); if (!t) return;
-    var it = t.closest("[data-id]");
-    if (t.id === "resetBtn") { S = sample(); W = { step: 0, picks: [] }; rerender(); toast("Beispieldaten wiederhergestellt"); return; }
-    if (t.matches("[data-del]") && it) { S.accounts = S.accounts.filter(function (x) { return x.id !== it.dataset.id; }); rerender(); return; }
-    if (t.matches("[data-delp]") && it) { var id = it.dataset.id; S.persons = S.persons.filter(function (x) { return x.id !== id; }); S.accounts.forEach(function (a) { if (a.to === id) a.to = ""; }); S.docs.forEach(function (d) { d.visible = d.visible.filter(function (v) { return v !== id; }); }); S.messages = S.messages.filter(function (m) { return m.to !== id; }); rerender(); return; }
-    if (t.matches("[data-toggle]") && it) { var d = S.docs.filter(function (x) { return x.id === it.dataset.id; })[0]; d.status = d.status === "hinterlegt" ? "fehlt" : "hinterlegt"; if (d.status === "hinterlegt" && !d.visible.length && S.persons[0]) d.visible = [S.persons[0].id]; rerender(); toast(d.status === "hinterlegt" ? "Dokument hinterlegt (Demo)" : "Dokument entfernt"); return; }
-    if (t.matches("[data-delmsg]")) { S.messages.splice(+t.getAttribute("data-delmsg"), 1); rerender(); return; }
-    if (t.id === "saveWishes") { S.wishes = $("#wishes").value; rerender(); toast("Wünsche gespeichert"); return; }
-    if (t.id === "emNext") { S.emergency = (S.emergency || 0) + 1; rerender(); return; }
-    if (t.id === "emReset") { S.emergency = 0; rerender(); return; }
-    // wizard
-    if (t.matches("[data-pick]")) { var i = +t.getAttribute("data-pick"), k = W.picks.indexOf(i); if (k > -1) W.picks.splice(k, 1); else W.picks.push(i); t.setAttribute("aria-pressed", k === -1); return; }
-    if (t.matches("[data-wact]") && it) { S.accounts.filter(function (x) { return x.id === it.dataset.id; })[0].action = t.getAttribute("data-wact"); rerender(); return; }
-    if (t.matches("[data-wdoc]") && it) { var dd = S.docs.filter(function (x) { return x.id === it.dataset.id; })[0]; dd.status = "hinterlegt"; if (!dd.visible.length && S.persons[0]) dd.visible = [S.persons[0].id]; rerender(); toast("Dokument hinterlegt (Demo)"); return; }
-    if (t.matches("[data-rem]")) { S.reminder = +t.getAttribute("data-rem"); S.lastReview = new Date().toISOString().slice(0, 10); rerender(); return; }
-    if (t.matches("[data-wback]")) { W.step = Math.max(0, W.step - 1); route(); return; }
-    if (t.matches("[data-wnext]")) {
-      if (W.step === 0 && W.picks.length) { W.picks.forEach(function (i) { S.accounts.push({ id: uid("a"), name: SERVICES[i][0], cat: SERVICES[i][1], action: "", to: "", note: "" }); }); toast(W.picks.length + (W.picks.length === 1 ? " Konto" : " Konten") + " hinzugefügt"); W.picks = []; }
-      if (W.step === 4) { W.step = 0; save(); location.hash = "#app"; toast("Assistent abgeschlossen"); return; }
-      W.step++; rerender(); window.scrollTo(0, 0); return;
-    }
-  });
-
-  document.addEventListener("submit", function (e) {
-    var f = e.target;
-    if (f.id === "addAcc") { e.preventDefault(); var n = $("#accName").value.trim(); if (!n) { $("#accName").focus(); return; } S.accounts.push({ id: uid("a"), name: n, cat: $("#accCat").value, action: "", to: "", note: $("#accNote").value.trim() }); rerender(); toast("Konto hinzugefügt"); }
-    if (f.id === "addPer" || f.id === "wAddPer") { e.preventDefault(); var w = f.id === "wAddPer"; var nm = $(w ? "#wPerName" : "#perName").value.trim(); if (!nm) { $(w ? "#wPerName" : "#perName").focus(); return; } S.persons.push({ id: uid("p"), name: nm, relation: $(w ? "#wPerRel" : "#perRel").value.trim() || "Vertrauensperson", email: w ? "" : $("#perMail").value.trim(), rights: { konten: false, dokumente: true, fotos: true, nachrichten: true }, verifier: false }); rerender(); toast("Person hinzugefügt"); }
-    if (f.id === "addMsg") { e.preventDefault(); var tx = $("#msgText").value.trim(); if (!tx) { $("#msgText").focus(); return; } S.messages.push({ to: $("#msgTo").value, text: tx }); rerender(); toast("Nachricht hinterlegt"); }
-    if (f.id === "fbForm") { e.preventDefault(); submitFb(); }
-  });
-
-  /* ---------- Feedback ---------- */
-  $all(".scale").forEach(function (sc) {
-    var n = sc.getAttribute("data-name");
-    sc.innerHTML = [1, 2, 3, 4, 5].map(function (v) { return '<label><input type="radio" name="' + n + '" id="fb-' + n + '-' + v + '" value="' + v + '"><span>' + v + '</span></label>'; }).join("");
-  });
-  function getFb() { try { return JSON.parse(localStorage.getItem(FBKEY) || "[]"); } catch (e) { return memFb; } }
-  var memFb = [];
-  function setFb(a) { memFb = a; try { localStorage.setItem(FBKEY, JSON.stringify(a)); } catch (e) {} }
-  var COLS = [["datum", "Datum"], ["age", "Alter"], ["problem", "Problem"], ["verstaendlich", "Verständlich"], ["vertrauen", "Vertrauen"], ["feature", "Wertvollste Funktion"], ["pay", "Zahlungsbereitschaft"], ["text", "Kommentar"]];
-  function submitFb() {
-    var f = $("#fbForm"), r = { datum: new Date().toLocaleString("de-CH") };
-    ["problem", "verstaendlich", "vertrauen"].forEach(function (n) { var c = f.querySelector('input[name="' + n + '"]:checked'); r[n] = c ? c.value : ""; });
-    r.feature = $("#fbFeature").value; r.pay = $("#fbPay").value; r.age = $("#fbAge").value; r.text = $("#fbText").value.trim();
-    if (!r.problem && !r.verstaendlich && !r.vertrauen && !r.feature && !r.pay && !r.text) { $("#fbMsg").textContent = "Bitte beantworte mindestens eine Frage."; return; }
-    var all = getFb(); all.push(r); setFb(all); f.reset(); $("#fbMsg").textContent = "Danke! Deine Antwort ist gespeichert."; renderFb();
-  }
-  function avg(all, k) { var v = all.map(function (r) { return +r[k]; }).filter(function (x) { return x > 0; }); return v.length ? (v.reduce(function (a, b) { return a + b; }, 0) / v.length).toFixed(1) : "–"; }
-  function renderFb() {
-    var all = getFb();
-    $("#fbCount").textContent = all.length;
-    $("#fbSummary").innerHTML = all.length ? "Durchschnitt (1–5): Problem <b>" + avg(all, "problem") + "</b> · Verständlichkeit <b>" + avg(all, "verstaendlich") + "</b> · Vertrauen <b>" + avg(all, "vertrauen") + "</b>" : "Noch keine Antworten. Lass Testpersonen den Prototyp ausprobieren und hier ihre Antworten speichern.";
-    $("#fbTableWrap").hidden = !all.length;
-    $("#fbTable").innerHTML = "<thead><tr>" + COLS.map(function (c) { return "<th>" + c[1] + "</th>"; }).join("") + "</tr></thead><tbody>" + all.map(function (r) { return "<tr>" + COLS.map(function (c) { return "<td>" + esc(r[c[0]]) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody>";
-  }
-  $("#fbCopy").addEventListener("click", function () {
-    var all = getFb(); if (!all.length) { toast("Noch keine Antworten"); return; }
-    var txt = [COLS.map(function (c) { return c[1]; }).join("\t")].concat(all.map(function (r) { return COLS.map(function (c) { return String(r[c[0]] || "").replace(/\s+/g, " "); }).join("\t"); })).join("\n");
-    var ta = $("#fbExport"); ta.value = txt;
-    function fallback() { ta.hidden = false; ta.focus(); ta.select(); toast("Text markiert: mit Strg+C kopieren"); }
-    try { navigator.clipboard.writeText(txt).then(function () { toast("Kopiert: direkt in Excel einfügen"); }, fallback); } catch (e) { fallback(); }
-  });
-  var clearArmed = false;
-  $("#fbClear").addEventListener("click", function () {
-    if (!clearArmed) { clearArmed = true; this.textContent = "Wirklich alle löschen?"; var b = this; setTimeout(function () { clearArmed = false; b.textContent = "Alle löschen"; }, 3000); return; }
-    setFb([]); clearArmed = false; this.textContent = "Alle löschen"; renderFb(); toast("Antworten gelöscht");
-  });
-
-  route();
-})();
-</script>
+<script src="js/icons.js"></script>
+<script src="js/daten.js"></script>
+<script src="js/kern.js"></script>
+<script src="js/webseite.js"></script>
+<script src="js/plattform.js"></script>
+<script src="js/start.js"></script>
 </body>
 </html>
